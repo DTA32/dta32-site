@@ -1,10 +1,14 @@
 "use client";
-import NowPlayingFull from "./NowPlayingFull";
+import dynamic from "next/dynamic";
 import NowPlayingSkeleton from "./NowPlayingSkeleton";
-import TopTracks from "./TopTracks";
 import { Suspense } from "react";
 import TopTracksSkeleton from "./TopTracksSkeleton";
 import { ErrorBoundary } from "react-error-boundary";
+
+// Client-only: now playing changes every few minutes, and a server render would reuse the first
+// response for the whole server process (and mismatch on hydration).
+const NowPlayingFull = dynamic(() => import("./NowPlayingFull"), { ssr: false, loading: () => <NowPlayingSkeleton /> });
+const TopTracks = dynamic(() => import("./TopTracks"), { ssr: false, loading: () => <TopTracksSkeleton /> });
 
 export default function Spotify() {
     return (

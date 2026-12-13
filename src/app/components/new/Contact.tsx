@@ -2,7 +2,11 @@
 
 import { Suspense } from "react";
 import ContactSkeleton from "./ContactSkeleton";
-import ContactList from "./ContactList";
+import dynamic from "next/dynamic";
+
+// Client-only: the list module starts its fetch when it loads, so rendering it on the server would
+// freeze the first response for the whole server process (and mismatch on hydration).
+const ContactList = dynamic(() => import("./ContactList"), { ssr: false, loading: () => <ContactSkeleton /> });
 
 export default function Contact() {
     return (
