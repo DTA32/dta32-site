@@ -1,30 +1,9 @@
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpotify } from "@fortawesome/free-brands-svg-icons";
-import axios from "axios";
 import { use } from "react";
+import { fetchNowPlaying } from "@/lib/api";
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
-
-async function fetchNowPlaying() {
-    return new Promise<any>(async (resolve, reject) => {
-        await axios
-            .get(`${serverURL}/api/v2/music/nowPlaying`, {
-                headers: {
-                    "Cache-Control": "no-cache",
-                    Pragma: "no-cache",
-                    Expires: "0",
-                },
-            })
-            .then((res) => {
-                if (res.data.status === "error") reject(console.error("error!!", res));
-                resolve(res.data.data);
-            })
-            .catch((err) => {
-                reject(console.error("error!", err));
-            });
-    });
-}
 
 const promise = fetchNowPlaying();
 
@@ -36,7 +15,7 @@ export default function NowPlayingFull() {
 
     const vinyl = (
         <div className="bg-slate-500 w-64 h-64 aspect-square rounded-full">
-            {isOffline || isNotTrack ? null : (
+            {isOffline || isNotTrack || !fetchedData.playing_data?.item?.album.imageUrl ? null : (
                 <Image
                     src={fetchedData.playing_data?.item.album.imageUrl}
                     alt={`${fetchedData.playing_data?.item.album.name} album art`}
@@ -66,21 +45,21 @@ export default function NowPlayingFull() {
                 </>
             ) : (
                 <>
-                    <a target="_blank" href={fetchedData.playing_data.item.artist.href} className="text-xl">
-                        {fetchedData.playing_data.item.artist.name}
+                    <a target="_blank" href={fetchedData.playing_data!.item!.artist.href} className="text-xl">
+                        {fetchedData.playing_data!.item!.artist.name}
                     </a>
-                    <a target="_blank" href={fetchedData.playing_data.item.href} className="text-4xl">
-                        {fetchedData.playing_data.item.name}
+                    <a target="_blank" href={fetchedData.playing_data!.item!.href} className="text-4xl">
+                        {fetchedData.playing_data!.item!.name}
                     </a>
-                    <a target="_blank" href={fetchedData.playing_data.item.album.href} className="text-2xl">
-                        {fetchedData.playing_data.item.album.name}
+                    <a target="_blank" href={fetchedData.playing_data!.item!.album.href} className="text-2xl">
+                        {fetchedData.playing_data!.item!.album.name}
                     </a>
                 </>
             )}
         </div>
     );
 
-    const lastUpdated: string = !isOffline ? new Date(fetchedData.playing_data.timestamp).toLocaleString() : "unknown";
+    const lastUpdated: string = !isOffline ? new Date(fetchedData.playing_data!.timestamp).toLocaleString() : "unknown";
 
     return (
         <>

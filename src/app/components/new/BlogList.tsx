@@ -1,22 +1,10 @@
 import BlogCard from "./BlogCard";
-import axios from "axios";
 import { Preview } from "@/app/types/Blog";
 import { use } from "react";
+import { apiGet } from "@/lib/api";
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
-
-async function fetchArticles() {
-    return new Promise<Preview[]>(async (resolve, reject) => {
-        await axios
-            .get(`${serverURL}/api/v2/blog/get`)
-            .then((res) => {
-                if (res.data.status === "error") reject(new Error(res.data.message));
-                resolve(res.data.data);
-            })
-            .catch((err) => {
-                reject(new Error(err));
-            });
-    });
+function fetchArticles() {
+    return apiGet<Preview[]>("/v3/blog");
 }
 const promise = fetchArticles();
 export default function BlogList() {

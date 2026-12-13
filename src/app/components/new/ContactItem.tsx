@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { contact } from "@prisma/client";
+import { Contact } from "@/app/types/api";
 import Image from "next/image";
 import { IconName, config, library } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -12,7 +12,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type ContactItemProps = {
-    contact: contact;
+    contact: Contact;
 };
 
 export default function ContactItem(props: ContactItemProps) {

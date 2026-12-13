@@ -1,22 +1,10 @@
 import ContactItem from "./ContactItem";
-import axios from "axios";
-import { contact } from "@prisma/client";
+import { Contact } from "@/app/types/api";
 import { use } from "react";
+import { apiGet } from "@/lib/api";
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
-
-async function fetchContactList() {
-    return new Promise<contact[]>(async (resolve, reject) => {
-        await axios
-            .get(`${serverURL}/api/v2/contact`)
-            .then((res) => {
-                if (res.data.status === "error") reject(new Error(res.data.message));
-                resolve(res.data.data);
-            })
-            .catch((err) => {
-                reject(new Error(err));
-            });
-    });
+function fetchContactList() {
+    return apiGet<Contact[]>("/v3/contacts");
 }
 
 const promise = fetchContactList();

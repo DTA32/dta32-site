@@ -1,22 +1,11 @@
-import axios from "axios";
 import { use } from "react";
+import { apiGet } from "@/lib/api";
 import { Comic_Neue } from "next/font/google";
 const comicNeue = Comic_Neue({ subsets: ["latin"], weight: "400" });
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
-async function fetchQuotes() {
-    return new Promise<string[]>(async (resolve, reject) => {
-        await axios
-            .get(`${serverURL}/api/v2/quote`)
-            .then((res) => {
-                if (res.data.status === "error") reject(new Error(res.data.message));
-                resolve(res.data.data);
-            })
-            .catch((err) => {
-                reject(new Error(err));
-            });
-    });
+function fetchQuotes() {
+    return apiGet<string[]>("/v3/quotes");
 }
 const promise = fetchQuotes();
 export default function QuotesGraffiti() {

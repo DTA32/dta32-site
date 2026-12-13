@@ -5,21 +5,30 @@ import Markdown from "react-markdown";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faIcons, faCalendarDay } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
+import { apiGet, ApiError } from "@/lib/api";
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+type Article = {
+    id: string;
+    active: boolean;
+    category: string;
+    content: string;
+    date_created: string;
+    image: string;
+    slug: string;
+    title: string;
+};
 
 async function fetchArticle(slug: string) {
-    const response = await fetch(`${serverURL}/api/v2/blog/${slug}`);
-    if (response.status === 404) return notFound();
-    return response.json();
+    try {
+        return await apiGet<Article>(`/v3/blog/${encodeURIComponent(slug)}`);
+    } catch (err) {
+        if (err instanceof ApiError && err.status === 404) notFound();
+        throw err;
+    }
 }
 
 export default async function Page({ params }: { params: { slug: string } }) {
-    const article = await fetchArticle(params.slug);
-    if (article.status == "error") {
-        throw new Error(article.message);
-    }
-    const data = article.data;
+    const data = await fetchArticle(params.slug);
     const imageSrc: string = data.image ? data.image : "https://static.dta32.my.id/personal/blogPlaceholder.jpg";
     const dateCreatedRaw: Date = new Date(data.date_created);
     const dateCreated: string =

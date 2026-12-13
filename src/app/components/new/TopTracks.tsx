@@ -1,28 +1,7 @@
 import TopTracksItem from "./TopTracksItem";
-import axios from "axios";
 import { use } from "react";
+import { fetchTopTracks } from "@/lib/api";
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
-
-async function fetchTopTracks() {
-    return new Promise<any>(async (resolve, reject) => {
-        await axios
-            .get(`${serverURL}/api/v2/music/topTracks`, {
-                headers: {
-                    "Cache-Control": "no-cache",
-                    Pragma: "no-cache",
-                    Expires: "0",
-                },
-            })
-            .then((res) => {
-                if (res.data.status === "error") reject(console.error("error!!", res));
-                resolve(res.data.data);
-            })
-            .catch((err) => {
-                console.error("error! ", err);
-            });
-    });
-}
 
 const promise = fetchTopTracks();
 
@@ -35,7 +14,7 @@ export default function TopTracks() {
                 <h2 className="text-lg">{data.period}</h2>
             </div>
             <div className="flex flex-col divide-y lg:overflow-y-auto">
-                {data.tracks.map((track: any, i: any) => {
+                {data.tracks.map((track, i) => {
                     return <TopTracksItem key={i} data={track} />;
                 })}
             </div>

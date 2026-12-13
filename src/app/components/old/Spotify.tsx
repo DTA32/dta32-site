@@ -7,11 +7,10 @@ import { faSpotify } from "@fortawesome/free-brands-svg-icons";
 import useSWR from "swr";
 import Image from "next/image";
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+import { fetchNowPlaying } from "@/lib/api";
 
 export default function Spotify() {
-    const { data, error, isLoading } = useSWR(`${serverURL}/api/spotify`, fetcher);
+    const { data, error, isLoading } = useSWR("music/now-playing", fetchNowPlaying);
     if (isLoading)
         return (
             <div className="hidden lg:block h-2/3 select-none w-[360px]">
@@ -40,13 +39,13 @@ export default function Spotify() {
         );
 
     const isPlaying = data?.is_playing;
-    const isSong = data?.currently_playing_type === "track";
-    console.log(isSong);
+    const isSong = data?.playing_data?.type === "track";
+    const item = data?.playing_data?.item;
     return (
         <a
             href={
-                isPlaying && isSong
-                    ? data.item.external_urls.spotify
+                isPlaying && isSong && item
+                    ? item.href
                     : "https://open.spotify.com/user/t56tgotgnyyhud9rkhvbabz7a"
             }
             className="hidden lg:block h-2/3 select-none min-w-[240px] max-w-[360px]"
@@ -54,10 +53,10 @@ export default function Spotify() {
             <div className="group relative h-full w-full">
                 <div className="flex flex-row px-2 h-full w-full items-center gap-x-2 group-hover:brightness-[0.25] duration-300">
                     <div>
-                        {isPlaying && isSong ? (
+                        {isPlaying && isSong && item?.album.imageUrl ? (
                             <Image
-                                src={data.item.album.images[0].url}
-                                alt={`${data.item.name} album art`}
+                                src={item.album.imageUrl}
+                                alt={`${item.name} album art`}
                                 width={40}
                                 height={40}
                                 className="min-w-[40px]"
@@ -74,8 +73,8 @@ export default function Spotify() {
                             {isPlaying ? "Currently listening to" : "check my profile? :3"}
                         </p>
                         <p className="truncate w-full text-white">
-                            {isPlaying && isSong
-                                ? `${data.item.artists[0].name} - ${data.item.name}`
+                            {isPlaying && isSong && item
+                                ? `${item.artist.name} - ${item.name}`
                                 : !isPlaying
                                 ? "Offline"
                                 : "Either an ad or a podcast"}
