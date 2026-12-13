@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 const PostPlaceholder = () => {
     var posts: JSX.Element[] = [];
     for (let i = 0; i < 6; i++) {

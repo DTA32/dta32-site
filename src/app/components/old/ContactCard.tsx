@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { IconName, IconProp, config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;

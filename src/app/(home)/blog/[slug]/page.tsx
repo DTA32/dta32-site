@@ -1,4 +1,3 @@
-"use client";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Markdown from "react-markdown";
@@ -20,15 +19,16 @@ type Article = {
 
 async function fetchArticle(slug: string) {
     try {
-        return await apiGet<Article>(`/v3/blog/${encodeURIComponent(slug)}`);
+        return await apiGet<Article>(`/v3/blog/${encodeURIComponent(slug)}`, { next: { revalidate: 60 } });
     } catch (err) {
         if (err instanceof ApiError && err.status === 404) notFound();
         throw err;
     }
 }
 
-export default async function Page({ params }: { params: { slug: string } }) {
-    const data = await fetchArticle(params.slug);
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    const data = await fetchArticle(slug);
     const imageSrc: string = data.image ? data.image : "https://static.dta32.my.id/personal/blogPlaceholder.jpg";
     const dateCreatedRaw: Date = new Date(data.date_created);
     const dateCreated: string =

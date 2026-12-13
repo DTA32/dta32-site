@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import TopTracksItem from "./TopTracksItem";
 
 const TracksPlaceholder = () => {

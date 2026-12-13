@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 const ContactPlaceholder = () => {
     var contact: JSX.Element[] = [];
     for (let i = 0; i < 12; i++) {

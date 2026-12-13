@@ -1,5 +1,4 @@
 "use client";
-import { useState, useEffect } from "react";
 import { Contact } from "@/app/types/api";
 import Image from "next/image";
 import { IconName, config, library } from "@fortawesome/fontawesome-svg-core";
@@ -16,10 +15,6 @@ type ContactItemProps = {
 };
 
 export default function ContactItem(props: ContactItemProps) {
-    const [navigator, setNavigator] = useState<any>(null);
-    useEffect(() => {
-        setNavigator(window.navigator);
-    }, []);
     const icon = props.contact.icon.startsWith("data:image") ? (
         <Image
             src={props.contact.icon}
@@ -34,7 +29,8 @@ export default function ContactItem(props: ContactItemProps) {
     );
     const { toast } = useToast();
     const copyUsername = () => {
-        navigator.clipboard.writeText(props.contact.username);
+        // Click handlers only run in the browser, so window.navigator is always there.
+        void window.navigator.clipboard.writeText(props.contact.username);
         toast({
             title: "Username copied to clipboard!",
         });

@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { TechStack } from "../../types/TechStack";
 import Image from "next/image";
 
