@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Turntable from "./Turntable";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpotify } from "@fortawesome/free-brands-svg-icons";
 import { use } from "react";
@@ -14,21 +14,12 @@ export default function NowPlayingFull() {
     const isNotTrack = fetchedData.playing_data?.type !== "track";
 
     const vinyl = (
-        <div className="bg-slate-500 w-64 h-64 aspect-square rounded-full">
-            {isOffline || isNotTrack || !fetchedData.playing_data?.item?.album.imageUrl ? null : (
-                <Image
-                    src={fetchedData.playing_data?.item.album.imageUrl}
-                    alt={`${fetchedData.playing_data?.item.album.name} album art`}
-                    width={256}
-                    height={256}
-                    className={`rounded-full w-full h-full aspect-square ${
-                        fetchedData.is_playing ? "animate-[spin_5s_linear_infinite]" : ""
-                    }`}
-                    loading="lazy"
-                    unoptimized={true}
-                />
-            )}
-        </div>
+        <Turntable
+            className="w-72 md:w-80"
+            art={isOffline || isNotTrack ? undefined : fetchedData.playing_data?.item?.album.imageUrl}
+            alt={`${fetchedData.playing_data?.item?.album.name} album art`}
+            spinning={fetchedData.is_playing}
+        />
     );
 
     const details = (

@@ -94,3 +94,62 @@
     width: 6480px;
     animation: scroll 60s linear infinite;
 }
+
+/* Turntable (NowPlayingFull): album art as a picture disc on a turntable photo.
+   turntable.webp has the record cut out (its reflections kept as translucent white),
+   so the disc renders underneath the photo.
+   Positions are % of the cropped photo (1164x892 source px); 1 source px = 100cqw / 1164.
+   The disc is a circle tilted back in 3D around the spindle, fitted to the record's edge
+   (~2px RMS): radius 483px, rotateX 65.69deg, camera distance 3416px, roll -1.34deg. */
+.turntable {
+    position: relative;
+    flex: none;
+    aspect-ratio: 1164 / 892;
+    container-type: inline-size;
+}
+.turntable-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    pointer-events: none;
+}
+.turntable-tilt {
+    position: absolute;
+    left: 42.225%;
+    top: 56.278%;
+    width: 0;
+    height: 0;
+    perspective: 293.47cqw;
+    transform: rotate(-1.34deg);
+}
+.turntable-disc {
+    position: absolute;
+    width: 83.041cqw;
+    aspect-ratio: 1;
+    left: -41.52cqw;
+    top: -41.52cqw;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: #111; /* blank vinyl when there's no art */
+    transform: rotateX(65.69deg);
+}
+.turntable-disc > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+}
+.turntable-art {
+    object-fit: cover;
+    filter: brightness(0.9) saturate(1.05);
+}
+/* rotationally symmetric, so it doesn't spin */
+.turntable-grooves {
+    background:
+        radial-gradient(circle, transparent 96.5%, rgb(0 0 0 / 0.35) 99%),
+        repeating-radial-gradient(circle, rgb(0 0 0 / 0.1) 0 0.35%, transparent 0.35% 1.1%);
+    mask: radial-gradient(circle, transparent 0 34%, #000 35%);
+}
