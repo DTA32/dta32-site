@@ -5,19 +5,20 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import { siteURL } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-    title: "DTA32",
+    metadataBase: new URL(siteURL),
+    title: { default: "DTA32", template: "%s | DTA32" },
     description: "DTA32 Personal Website v2",
     authors: [{ name: "DTA32" }],
-    icons: "favicon.ico",
     openGraph: {
         title: "DTA32",
         description: "DTA32 Personal Website v2",
         type: "website",
-        url: "https://dta32.my.id",
+        url: siteURL,
     },
 };
 

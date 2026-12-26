@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Markdown from "react-markdown";
@@ -26,10 +27,48 @@ async function fetchArticle(slug: string) {
     }
 }
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+type PageProps = { params: Promise<{ slug: string }> };
+
+const imageOf = (article: Article) => article.image || "https://static.dta32.my.id/personal/blogPlaceholder.jpg";
+
+// The post's opening as plain text: markdown stripped, cut at a word near 160 characters.
+function excerpt(markdown: string) {
+    const text = markdown
+        .replace(/```[\s\S]*?```/g, " ")
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/^\s*(#{1,6}|>|[-*+]|\d+\.|-{3,})(\s+|$)/gm, "")
+        .replace(/[*`]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    return text.length <= 160 ? text : `${text.slice(0, 160).replace(/\s+\S*$/, "")}…`;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const article = await fetchArticle(slug);
+    const description = excerpt(article.content);
+    const url = `/blog/${encodeURIComponent(article.slug)}`;
+    return {
+        title: article.title,
+        description,
+        alternates: { canonical: url },
+        openGraph: {
+            title: article.title,
+            description,
+            type: "article",
+            url,
+            publishedTime: article.date_created,
+            images: [imageOf(article)],
+        },
+        twitter: { card: "summary_large_image" },
+    };
+}
+
+export default async function Page({ params }: PageProps) {
     const { slug } = await params;
     const data = await fetchArticle(slug);
-    const imageSrc: string = data.image ? data.image : "https://static.dta32.my.id/personal/blogPlaceholder.jpg";
+    const imageSrc = imageOf(data);
     const dateCreatedRaw: Date = new Date(data.date_created);
     const dateCreated: string =
         dateCreatedRaw.getDate() + "-" + (dateCreatedRaw.getMonth() + 1) + "-" + dateCreatedRaw.getFullYear();
