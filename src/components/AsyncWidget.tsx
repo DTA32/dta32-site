@@ -1,62 +1,53 @@
 "use client";
-import { ReactNode, Suspense, use, useEffect, useState } from "react";
-import { ErrorBoundary } from "react-error-boundary";
-import { useIsClient } from "@/lib/use-is-client";
+import { ReactNode, useEffect, useState } from "react";
+import { useNear } from "./LazySection";
 
-type LoaderProps<T> = {
+type AsyncWidgetProps<T> = {
+    /** Data from the server render, if it had any. */
+    initial?: T;
+    /** Whether `initial` may stay on screen when refreshing it fails. */
+    keepStale?: boolean;
+    /** Must be stable between renders: a new function means a new fetch. */
     load: () => Promise<T>;
     skeleton: ReactNode;
     error: (retry: () => void) => ReactNode;
     children: (data: T) => ReactNode;
 };
 
-type AsyncWidgetProps<T> = LoaderProps<T> & {
-    /** Data from the server render, if it had any. */
-    initial?: T;
-    /** Whether `initial` may stay on screen when refreshing it fails. */
-    keepStale?: boolean;
-};
-
 /**
  * With `initial`: shows it at once (so it's in the HTML), then swaps in fresh data from the browser.
  * Without: skeleton while the browser loads the data, error UI with a working retry if that fails.
+ * In a LazySection, the browser only starts loading once the section is close.
  */
-export default function AsyncWidget<T>({ initial, keepStale = true, ...loader }: AsyncWidgetProps<T>) {
-    const isClient = useIsClient();
-    const { load, children } = loader;
+export default function AsyncWidget<T>({ initial, keepStale = true, load, skeleton, error, children }: AsyncWidgetProps<T>) {
+    const near = useNear();
     const [data, setData] = useState(initial);
-    const hasInitial = initial !== undefined;
+    const [failed, setFailed] = useState(false);
+    const [attempt, setAttempt] = useState(0);
 
+    // Fetch here, not while rendering with `use`: React can discard a render that never got shown and
+    // start over, which sent the request again each time, hundreds of times with a fast API.
     useEffect(() => {
-        if (!hasInitial) return;
+        if (!near) return;
         let active = true;
         load().then(
             (fresh) => active && setData(fresh),
-            () => active && !keepStale && setData(undefined),
+            () => {
+                if (!active) return;
+                if (!keepStale) setData(undefined);
+                setFailed(true);
+            },
         );
         return () => {
             active = false;
         };
-    }, [hasInitial, keepStale, load]);
+    }, [attempt, keepStale, load, near]);
+
+    const retry = () => {
+        setFailed(false);
+        setAttempt((n) => n + 1);
+    };
 
     if (data !== undefined) return children(data);
-    // The loader fetches as soon as it renders, so the server only gets the skeleton.
-    return isClient ? <Loader {...loader} /> : loader.skeleton;
-}
-
-function Loader<T>({ load, skeleton, error, children }: LoaderProps<T>) {
-    // Kept above the boundaries, so the promise survives suspending and failing.
-    const [promise, setPromise] = useState(load);
-
-    return (
-        <ErrorBoundary resetKeys={[promise]} fallbackRender={() => error(() => setPromise(load()))}>
-            <Suspense fallback={skeleton}>
-                <Resolved promise={promise}>{children}</Resolved>
-            </Suspense>
-        </ErrorBoundary>
-    );
-}
-
-function Resolved<T>({ promise, children }: { promise: Promise<T>; children: (data: T) => ReactNode }) {
-    return children(use(promise));
+    return failed ? error(retry) : skeleton;
 }

@@ -4,6 +4,7 @@ import Music from "@/modules/music/Music";
 import Contact from "@/modules/contact/Contact";
 import Footer from "@/components/Footer";
 import Heading, { Subsection } from "@/components/Heading";
+import LazySection from "@/components/LazySection";
 import Suusss from "./Suusss";
 
 export default function Page() {
@@ -20,12 +21,12 @@ export default function Page() {
                     <div id="blog" className="min-h-screen snap-center">
                         <Blog />
                     </div>
-                    <div id="music" className="h-screen max-h-screen snap-center">
-                        <Music />
-                    </div>
-                    <div id="contact" className="min-h-screen snap-center">
-                        <Contact />
-                    </div>
+                    <LazySection id="music" className="h-screen max-h-screen snap-center">
+                        <Music lazy />
+                    </LazySection>
+                    <LazySection id="contact" className="min-h-screen snap-center">
+                        <Contact lazy />
+                    </LazySection>
                 </Subsection>
             </main>
             <Footer />

@@ -1,4 +1,6 @@
+"use client";
 import Image from "next/image";
+import { useNear } from "@/components/LazySection";
 import styles from "./Turntable.module.css";
 
 type TurntableProps = {
@@ -15,6 +17,7 @@ type TurntableProps = {
  * Geometry lives in Turntable.module.css.
  */
 export default function Turntable({ art, alt = "", spinning = false, className = "" }: TurntableProps) {
+    const near = useNear();
     return (
         <div className={`${styles.turntable} ${className}`}>
             <div className={styles.tilt}>
@@ -33,15 +36,17 @@ export default function Turntable({ art, alt = "", spinning = false, className =
                     <div className={styles.grooves} />
                 </div>
             </div>
-            <Image
-                src="/turntable/turntable.webp"
-                alt=""
-                width={720}
-                height={552}
-                className={styles.photo}
-                unoptimized
-                priority
-            />
+            {near && (
+                <Image
+                    src="/turntable/turntable.webp"
+                    alt=""
+                    width={720}
+                    height={552}
+                    className={styles.photo}
+                    unoptimized
+                    priority
+                />
+            )}
         </div>
     );
 }

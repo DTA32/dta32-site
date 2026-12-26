@@ -9,7 +9,5 @@ export interface Contact {
     username: string;
 }
 
-export interface ContactWithBrand extends Contact {
-    /** The Font Awesome icon, when `icon` is a brand name instead of an image. */
-    brand?: IconDefinition;
-}
+/** Font Awesome icons by the name contacts use for them. */
+export type Brands = Record<string, IconDefinition | null>;

@@ -4,7 +4,13 @@ import NowPlaying from "./now-playing/NowPlaying";
 import TopTracks from "./top-tracks/TopTracks";
 import styles from "./Music.module.css";
 
-export default function Music({ className }: { className?: string }) {
+type MusicProps = {
+    className?: string;
+    /** Inside a LazySection: load the widgets and background only once scrolled to. */
+    lazy?: boolean;
+};
+
+export default function Music({ className, lazy = false }: MusicProps) {
     return (
         <section
             aria-labelledby="music-heading"
@@ -18,12 +24,12 @@ export default function Music({ className }: { className?: string }) {
             <div className="flex flex-col lg:flex-row justify-between w-full h-full gap-8 lg:gap-16 overflow-y-auto lg:overflow-y-none lg:overflow-x-auto container">
                 <div className="flex flex-col w-full h-full gap-4 lg:gap-0">
                     <Subsection>
-                        <NowPlaying />
+                        <NowPlaying lazy={lazy} />
                     </Subsection>
                 </div>
                 <div className="flex justify-center lg:justify-end w-full h-full">
                     <Subsection>
-                        <TopTracks />
+                        <TopTracks lazy={lazy} />
                     </Subsection>
                 </div>
             </div>

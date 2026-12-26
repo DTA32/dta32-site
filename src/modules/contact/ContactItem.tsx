@@ -1,13 +1,14 @@
 "use client";
 import { isImage } from "./api";
-import { ContactWithBrand } from "./types";
+import { Brands, Contact } from "./types";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useToast } from "@/components/ui/use-toast";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type ContactItemProps = {
-    contact: ContactWithBrand;
+    contact: Contact;
+    brand?: Brands[string];
 };
 
 export default function ContactItem(props: ContactItemProps) {
@@ -20,8 +21,8 @@ export default function ContactItem(props: ContactItemProps) {
             className="mx-auto invert" // invert for dark mode
             loading="lazy"
         />
-    ) : props.contact.brand ? (
-        <FontAwesomeIcon icon={props.contact.brand} size="3x" />
+    ) : props.brand ? (
+        <FontAwesomeIcon icon={props.brand} size="3x" />
     ) : (
         <span className="text-sm">{props.contact.platform}</span>
     );

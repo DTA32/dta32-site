@@ -67,6 +67,8 @@ Content is in the HTML for SEO, then refreshed in the browser, because a cached 
 - Call the API through `apiGet` (`src/lib/api.ts`).
 - On the server, use `prerenderData(() => fetchX(cached))` from `src/lib/prerender.ts`. If the API is down during a build, it returns `undefined` and the browser loads the data. On the live site it throws, so Next.js keeps the last good page. Don't catch that error to render a fallback: the fallback would replace the good page.
 - In the client, pass the result to `AsyncWidget` as `initial`. It handles the refresh, skeleton, error and retry. Use `keepStale={false}` when old data would be misleading, as with now playing.
+- On the home page, sections below Blog go in a `LazySection` and pass `lazy` to the module: no server data, and nothing is fetched (background images included) until the section is within half a screen. The module's own page stays server-rendered.
+- Fetch in effects, never while rendering: React can discard and restart a render, which repeats the request.
 - Give every widget a loading, an error and an empty state.
 - The first client render must match the server's HTML. For locale, time zone or anything else only the browser knows, use `useIsClient`.
 - Don't wrap prerendered content in `<Suspense>`: React may leave it hidden behind the skeleton until JavaScript runs.

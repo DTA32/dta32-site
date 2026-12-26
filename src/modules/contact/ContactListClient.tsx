@@ -5,34 +5,38 @@ import { fetchContacts, isImage } from "./api";
 import ContactItem from "./ContactItem";
 import ContactError from "./error";
 import ContactSkeleton from "./skeleton";
-import { ContactWithBrand } from "./types";
+import { Brands, Contact } from "./types";
 
-export default function ContactListClient({ initial }: { initial?: ContactWithBrand[] }) {
-    const load = useCallback(async (): Promise<ContactWithBrand[]> => {
+type ContactData = { contacts: Contact[]; brands: Brands };
+type ContactListClientProps = {
+    initial?: Contact[];
+    /** The icons the server looked up. */
+    brands: Brands;
+};
+
+export default function ContactListClient({ initial, brands }: ContactListClientProps) {
+    const load = useCallback(async (): Promise<ContactData> => {
         const contacts = await fetchContacts();
-        // Reuse the icons the server sent; only download the whole pack for one it didn't.
-        const known = new Map(initial?.map((contact) => [contact.icon, contact.brand]));
-        if (contacts.every(({ icon }) => isImage(icon) || known.has(icon))) {
-            return contacts.map((contact) => ({ ...contact, brand: known.get(contact.icon) }));
-        }
-        return (await import("./brands")).withBrands(contacts);
-    }, [initial]);
+        // Only download the whole icon pack for one the server didn't send.
+        const known = contacts.every(({ icon }) => isImage(icon) || icon in brands);
+        return { contacts, brands: known ? brands : (await import("./brands")).brandsOf(contacts) };
+    }, [brands]);
 
     return (
         <AsyncWidget
-            initial={initial}
+            initial={initial && { contacts: initial, brands }}
             load={load}
             skeleton={<ContactSkeleton />}
             error={(retry) => <ContactError onRetry={retry} />}
         >
-            {(contacts) =>
+            {({ contacts, brands }) =>
                 contacts.length === 0 ? (
                     <p className="text-2xl text-center">No contacts to show yet</p>
                 ) : (
                     <ul role="list" className="flex flex-wrap max-w-xl justify-center gap-12">
                         {contacts.map((contact) => (
                             <li key={contact.id}>
-                                <ContactItem contact={contact} />
+                                <ContactItem contact={contact} brand={brands[contact.icon]} />
                             </li>
                         ))}
                     </ul>

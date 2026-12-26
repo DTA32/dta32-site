@@ -17,3 +17,8 @@
     width: 6480px;
     animation: scroll 60s linear infinite;
 }
+
+/* In a LazySection that hasn't been scrolled to: don't download the wall yet. */
+[data-near="false"] .background {
+    background-image: none;
+}
