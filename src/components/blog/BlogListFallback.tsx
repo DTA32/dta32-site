@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import BlogSkeleton from "./BlogSkeleton";
+import BlogSkeleton from "./skeleton";
 
 /**
  * Used when the server couldn't get the posts: the browser asks the API itself. The page is cached,

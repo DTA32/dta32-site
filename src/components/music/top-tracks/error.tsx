@@ -1,5 +1,5 @@
 "use client";
-import WidgetError from "../WidgetError";
+import WidgetError from "@/components/WidgetError";
 import TopTracksFrame from "./TopTracksFrame";
 
 export default function TopTracksError({ onRetry }: { onRetry: () => void }) {

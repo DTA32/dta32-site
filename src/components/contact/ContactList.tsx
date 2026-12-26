@@ -1,9 +1,9 @@
 "use client";
 import { apiGet } from "@/lib/api";
-import AsyncWidget from "../AsyncWidget";
-import ContactError from "./ContactError";
+import AsyncWidget from "@/components/AsyncWidget";
+import ContactError from "./error";
 import ContactItem from "./ContactItem";
-import ContactSkeleton from "./ContactSkeleton";
+import ContactSkeleton from "./skeleton";
 import { Contact } from "./types";
 
 const fetchContacts = () => apiGet<Contact[]>("/v3/contacts");

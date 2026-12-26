@@ -1,20 +1,13 @@
-"use client";
 import { Preview } from "./types";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 export default function BlogCard(props: Preview) {
-    const currentPath = usePathname();
-
-    // TODO: use props instead of pathname
-    const basePath = currentPath.startsWith("/blog") ? "" : "/blog";
-
     const imageSrc: string = props.image ? props.image : "https://static.dta32.my.id/personal/blogPlaceholder.jpg";
 
     return (
         <Link
-            href={`${basePath}/${props.slug}`}
+            href={`/blog/${props.slug}`}
             className="w-80 rounded-md hover:shadow-md shrink-0 flex flex-col snap-start bg-white"
         >
             <Image

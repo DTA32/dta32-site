@@ -1,9 +1,9 @@
-import HomeOverlay from "./_components/hero/HomeOverlay";
-import Blog from "./_components/blog/Blog";
-import Spotify from "./_components/music/Spotify";
-import Contact from "./_components/contact/Contact";
-import Footer from "./_components/Footer";
-import Suusss from "./_components/hero/Suusss";
+import HomeOverlay from "./HomeOverlay";
+import Blog from "@/components/blog/Blog";
+import Music from "@/components/music/Music";
+import Contact from "@/components/contact/Contact";
+import Footer from "@/components/Footer";
+import Suusss from "./Suusss";
 
 export default function Page() {
     return (
@@ -15,8 +15,8 @@ export default function Page() {
             <div id="blog" className="min-h-screen snap-center">
                 <Blog />
             </div>
-            <div id="spotify" className="h-screen max-h-screen snap-center">
-                <Spotify />
+            <div id="music" className="h-screen max-h-screen snap-center">
+                <Music />
             </div>
             <div id="contact" className="min-h-screen snap-center relative">
                 <Contact />

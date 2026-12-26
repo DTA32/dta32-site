@@ -1,10 +1,10 @@
 "use client";
-import AsyncWidget from "../AsyncWidget";
-import { fetchTopTracks } from "./api";
-import TopTracksError from "./TopTracksError";
+import AsyncWidget from "@/components/AsyncWidget";
+import { fetchTopTracks } from "../api";
+import TopTracksError from "./error";
 import TopTracksFrame from "./TopTracksFrame";
 import TopTracksItem from "./TopTracksItem";
-import TopTracksSkeleton from "./TopTracksSkeleton";
+import TopTracksSkeleton from "./skeleton";
 
 export default function TopTracks() {
     return (

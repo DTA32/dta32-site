@@ -1,5 +1,5 @@
 "use client";
-import WidgetError from "../WidgetError";
+import WidgetError from "@/components/WidgetError";
 import NowPlayingFrame from "./NowPlayingFrame";
 import Turntable from "./Turntable";
 

@@ -1,13 +1,13 @@
 "use client";
-import AsyncWidget from "../AsyncWidget";
-import { fetchNowPlaying } from "./api";
-import NowPlayingError from "./NowPlayingError";
+import AsyncWidget from "@/components/AsyncWidget";
+import { fetchNowPlaying } from "../api";
+import NowPlayingError from "./error";
 import NowPlayingFrame from "./NowPlayingFrame";
-import NowPlayingSkeleton from "./NowPlayingSkeleton";
+import NowPlayingSkeleton from "./skeleton";
 import Turntable from "./Turntable";
-import { PlayingData } from "./types";
+import { PlayingData } from "../types";
 
-export default function NowPlayingFull() {
+export default function NowPlaying() {
     return (
         <AsyncWidget
             load={fetchNowPlaying}

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { TrackItem } from "./types";
+import { TrackItem } from "../types";
 
 export default function TopTracksItem({ data }: { data: TrackItem }) {
     return (
