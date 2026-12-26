@@ -5,6 +5,7 @@ import Contact from "@/modules/contact/Contact";
 import Footer from "@/components/Footer";
 import Heading, { Subsection } from "@/components/Heading";
 import LazySection from "@/components/LazySection";
+import ScrollDown from "./ScrollDown";
 import Suusss from "./Suusss";
 
 export default function Page() {
@@ -16,6 +17,7 @@ export default function Page() {
                     <Heading className="sr-only">Welcome to DTA32&apos;s Personal Site</Heading>
                     <Suusss />
                     <HomeOverlay />
+                    <ScrollDown to="blog" label="Go to the blog section" />
                 </div>
                 <Subsection>
                     <div id="blog" className="min-h-screen snap-center">
