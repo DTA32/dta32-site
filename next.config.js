@@ -9,11 +9,6 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "cdn.jsdelivr.net",
-        pathname: "/gh/devicons/devicon/icons/**",
-      },
-      {
-        protocol: "https",
         hostname: "static.dta32.my.id",
         pathname: "/**",
       },
