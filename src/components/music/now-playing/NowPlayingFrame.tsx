@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSpotify } from "@fortawesome/free-brands-svg-icons";
+// Its own file: importing from the package root would put all brand icons in the first load.
+import { faSpotify } from "@fortawesome/free-brands-svg-icons/faSpotify";
 import { ReactNode } from "react";
 
 type NowPlayingFrameProps = {

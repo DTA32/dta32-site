@@ -1,14 +1,6 @@
-"use client";
-
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ErrorBoundary } from "react-error-boundary";
 import { cn } from "@/lib/utils";
-import ContactError from "./error";
-import ContactSkeleton from "./skeleton";
-
-// Client-only: the list fetches when it mounts, and the icon pack is too heavy for the first load.
-const ContactList = dynamic(() => import("./ContactList"), { ssr: false, loading: () => <ContactSkeleton /> });
+import ContactList from "./ContactList";
 
 export default function Contact({ className }: { className?: string }) {
     return (
@@ -25,10 +17,7 @@ export default function Contact({ className }: { className?: string }) {
                 <p className="text-zinc-200/75">and links</p>
             </div>
             <div className="container mx-auto flex justify-center">
-                {/* The list handles its own fetch errors; this catches its code failing to load. */}
-                <ErrorBoundary fallback={<ContactError onRetry={() => window.location.reload()} />}>
-                    <ContactList />
-                </ErrorBoundary>
+                <ContactList />
             </div>
         </div>
     );

@@ -1,23 +1,50 @@
 "use client";
-import { ReactNode, Suspense, use, useState } from "react";
+import { ReactNode, Suspense, use, useEffect, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
+import { useIsClient } from "@/lib/use-is-client";
 
-type AsyncWidgetProps<T> = {
+type LoaderProps<T> = {
     load: () => Promise<T>;
     skeleton: ReactNode;
     error: (retry: () => void) => ReactNode;
     children: (data: T) => ReactNode;
 };
 
-function Resolved<T>({ promise, children }: { promise: Promise<T>; children: (data: T) => ReactNode }) {
-    return children(use(promise));
-}
+type AsyncWidgetProps<T> = LoaderProps<T> & {
+    /** Data from the server render, if it had any. */
+    initial?: T;
+    /** Whether `initial` may stay on screen when refreshing it fails. */
+    keepStale?: boolean;
+};
 
 /**
- * Fetches when it mounts: skeleton while loading, error UI with a working retry if it fails.
- * Only render it client-side (dynamic with ssr: false), or the server would run the fetch too.
+ * With `initial`: shows it at once (so it's in the HTML), then swaps in fresh data from the browser.
+ * Without: skeleton while the browser loads the data, error UI with a working retry if that fails.
  */
-export default function AsyncWidget<T>({ load, skeleton, error, children }: AsyncWidgetProps<T>) {
+export default function AsyncWidget<T>({ initial, keepStale = true, ...loader }: AsyncWidgetProps<T>) {
+    const isClient = useIsClient();
+    const { load, children } = loader;
+    const [data, setData] = useState(initial);
+    const hasInitial = initial !== undefined;
+
+    useEffect(() => {
+        if (!hasInitial) return;
+        let active = true;
+        load().then(
+            (fresh) => active && setData(fresh),
+            () => active && !keepStale && setData(undefined),
+        );
+        return () => {
+            active = false;
+        };
+    }, [hasInitial, keepStale, load]);
+
+    if (data !== undefined) return children(data);
+    // The loader fetches as soon as it renders, so the server only gets the skeleton.
+    return isClient ? <Loader {...loader} /> : loader.skeleton;
+}
+
+function Loader<T>({ load, skeleton, error, children }: LoaderProps<T>) {
     // Kept above the boundaries, so the promise survives suspending and failing.
     const [promise, setPromise] = useState(load);
 
@@ -28,4 +55,8 @@ export default function AsyncWidget<T>({ load, skeleton, error, children }: Asyn
             </Suspense>
         </ErrorBoundary>
     );
+}
+
+function Resolved<T>({ promise, children }: { promise: Promise<T>; children: (data: T) => ReactNode }) {
+    return children(use(promise));
 }

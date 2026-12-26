@@ -1,19 +1,17 @@
 "use client";
-import { Contact } from "./types";
+import { isImage } from "./api";
+import { ContactWithBrand } from "./types";
 import Image from "next/image";
-import { IconName, library } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { fab } from "@fortawesome/free-brands-svg-icons";
-library.add(fab);
 import { useToast } from "@/components/ui/use-toast";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type ContactItemProps = {
-    contact: Contact;
+    contact: ContactWithBrand;
 };
 
 export default function ContactItem(props: ContactItemProps) {
-    const icon = props.contact.icon.startsWith("data:image") ? (
+    const icon = isImage(props.contact.icon) ? (
         <Image
             src={props.contact.icon}
             alt={`${props.contact.platform} icon`}
@@ -22,9 +20,13 @@ export default function ContactItem(props: ContactItemProps) {
             className="mx-auto invert" // invert for dark mode
             loading="lazy"
         />
+    ) : props.contact.brand ? (
+        <FontAwesomeIcon icon={props.contact.brand} size="3x" />
     ) : (
-        <FontAwesomeIcon icon={["fab", props.contact.icon as IconName]} size="3x" />
+        <span className="text-sm">{props.contact.platform}</span>
     );
+    // The tile only shows an icon, so this is the text search engines and screen readers get.
+    const label = `${props.contact.platform}: ${props.contact.username}`;
     const { toast } = useToast();
     const copyUsername = () => {
         // Click handlers only run in the browser, so window.navigator is always there.
@@ -37,11 +39,11 @@ export default function ContactItem(props: ContactItemProps) {
         "cursor-pointer border-[1px] border-gray-400 rounded-2xl w-24 h-24 aspect-square flex justify-center items-center hover:bg-white/10";
     const body =
         props.contact.link.length > 0 ? (
-            <a target="_blank" href={props.contact.link} rel="noopener noreferrer" className={classes}>
+            <a target="_blank" href={props.contact.link} rel="noopener noreferrer" aria-label={label} className={classes}>
                 {icon}
             </a>
         ) : (
-            <div onClick={copyUsername} className={classes}>
+            <div role="button" aria-label={`Copy ${label}`} onClick={copyUsername} className={classes}>
                 {icon}
             </div>
         );

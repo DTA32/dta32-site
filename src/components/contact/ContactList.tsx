@@ -1,31 +1,8 @@
-"use client";
-import { apiGet } from "@/lib/api";
-import AsyncWidget from "@/components/AsyncWidget";
-import ContactError from "./error";
-import ContactItem from "./ContactItem";
-import ContactSkeleton from "./skeleton";
-import { Contact } from "./types";
+import { cached, prerenderData } from "@/lib/prerender";
+import { fetchContacts } from "./api";
+import { withBrands } from "./brands";
+import ContactListClient from "./ContactListClient";
 
-const fetchContacts = () => apiGet<Contact[]>("/v3/contacts");
-
-export default function ContactList() {
-    return (
-        <AsyncWidget
-            load={fetchContacts}
-            skeleton={<ContactSkeleton />}
-            error={(retry) => <ContactError onRetry={retry} />}
-        >
-            {(contacts) =>
-                contacts.length === 0 ? (
-                    <p className="text-2xl text-center">No contacts to show yet</p>
-                ) : (
-                    <div className="flex flex-wrap max-w-xl justify-center gap-12">
-                        {contacts.map((contact) => (
-                            <ContactItem key={contact.id} contact={contact} />
-                        ))}
-                    </div>
-                )
-            }
-        </AsyncWidget>
-    );
+export default async function ContactList() {
+    return <ContactListClient initial={await prerenderData(async () => withBrands(await fetchContacts(cached)))} />;
 }

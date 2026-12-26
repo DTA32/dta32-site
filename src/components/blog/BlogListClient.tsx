@@ -1,17 +1,18 @@
 "use client";
-import { apiGet } from "@/lib/api";
 import AsyncWidget from "@/components/AsyncWidget";
+import { fetchArticles } from "./api";
 import BlogCards from "./BlogCards";
 import BlogError from "./error";
 import BlogSkeleton from "./skeleton";
 import { Preview } from "./types";
 
-const fetchArticles = () => apiGet<Preview[]>("/v3/blog");
+const load = () => fetchArticles();
 
-export default function BlogListClient() {
+export default function BlogListClient({ initial }: { initial?: Preview[] }) {
     return (
         <AsyncWidget
-            load={fetchArticles}
+            initial={initial}
+            load={load}
             skeleton={<BlogSkeleton />}
             error={(retry) => <BlogError onRetry={retry} />}
         >

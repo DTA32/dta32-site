@@ -26,8 +26,8 @@ type MusicTop = {
 const appleMusicSearch = (term: string) => `https://music.apple.com/id/search?term=${encodeURIComponent(term)}`;
 
 // Now playing in the shape the existing components were written for.
-export async function fetchNowPlaying(): Promise<PlayingData> {
-    const np = await apiGet<MusicNowPlaying>("/v3/music/now-playing", { cache: "no-store" });
+export async function fetchNowPlaying(init: RequestInit = { cache: "no-store" }): Promise<PlayingData> {
+    const np = await apiGet<MusicNowPlaying>("/v3/music/now-playing", init);
     if (!np.is_playing || !np.track) return { is_playing: false, playing_data: null };
     const t = np.track;
     const link = t.link_url ?? appleMusicSearch(`${t.artist} ${t.title}`);
@@ -53,8 +53,8 @@ export async function fetchNowPlaying(): Promise<PlayingData> {
 }
 
 // Top tracks of this month, pinned songs first with rank 0 (as v2's topTracks did).
-export async function fetchTopTracks(): Promise<TopTracksResponse> {
-    const top = await apiGet<MusicTop>("/v3/music/top/tracks?period=this_month&limit=10", { cache: "no-store" });
+export async function fetchTopTracks(init: RequestInit = { cache: "no-store" }): Promise<TopTracksResponse> {
+    const top = await apiGet<MusicTop>("/v3/music/top/tracks?period=this_month&limit=10", init);
     const toItem = (t: MusicTrack, rank: number): TrackItem => ({
         rank,
         imageUrl: t.artwork_url ?? "",
