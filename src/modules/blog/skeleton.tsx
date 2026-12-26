@@ -3,7 +3,7 @@ export default function BlogSkeleton() {
         <div role="status" aria-label="Loading blog posts" className="contents">
             {Array.from({ length: 3 }, (_, i) => (
                 // Phones stack the cards, so one is enough there.
-                <div key={i} className={`w-80 rounded-md shrink-0 flex-col bg-white ${i === 0 ? "flex" : "hidden md:flex"}`}>
+                <div key={i} data-graffiti-avoid className={`w-80 rounded-md shrink-0 flex-col bg-white ${i === 0 ? "flex" : "hidden md:flex"}`}>
                     <div className="h-44 w-full bg-gray-500 rounded-t-md" />
                     <div className="p-4 flex flex-col gap-3 animate-pulse">
                         <div className="w-16 h-6 rounded bg-gray-300" />

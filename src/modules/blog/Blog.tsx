@@ -12,7 +12,7 @@ export default function Blog({ className }: { className?: string }) {
         >
             <QuotesGraffiti />
             <div className="flex-1 container z-20 flex flex-col items-center gap-16 py-8">
-                <header className="flex flex-col space-y-2 text-center">
+                <header data-graffiti-avoid className="flex flex-col space-y-2 text-center">
                     <Heading id="blog-heading" className="text-4xl">
                         <Link href="/blog">Blog</Link>
                     </Heading>
