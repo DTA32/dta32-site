@@ -6,11 +6,13 @@ import Footer from "@/components/Footer";
 import Heading, { Subsection } from "@/components/Heading";
 import LazySection from "@/components/LazySection";
 import ScrollDown from "./ScrollDown";
+import SectionNav from "./SectionNav";
 import Suusss from "./Suusss";
 
 export default function Page() {
     return (
         <div className="relative">
+            <SectionNav />
             <main>
                 <div id="home" className="relative h-screen max-h-screen snap-center">
                     {/* The visible welcome is typed out letter by letter, so it can't be the heading. */}
