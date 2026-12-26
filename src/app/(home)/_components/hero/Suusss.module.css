@@ -1,0 +1,59 @@
+/* Everything drifts right at a constant speed: stars 60px/s, crewmates 210px/s.
+   Only translate and rotate are animated, so the browser never repaints the layers. */
+.space {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: #0d1117;
+}
+
+/* One tile wider than the hero, so sliding by exactly one tile loops without a seam. */
+.stars {
+    --tile: 390px;
+    position: absolute;
+    inset: 0 0 0 calc(-1 * var(--tile));
+    background: url("./stars-mobile.svg") 0 0 / var(--tile) auto;
+    animation: drift 6.5s linear infinite;
+}
+@media (min-width: 768px) {
+    .stars {
+        --tile: 1440px;
+        background-image: url("./stars.svg");
+        animation-duration: 24s;
+    }
+}
+@keyframes drift {
+    to {
+        translate: var(--tile) 0;
+    }
+}
+
+/* Five crewmates, one entering every 10s. Each covers 10500px in 50s, which keeps the speed the
+   same on every screen width; the part past the right edge is just waiting for its next turn. */
+.crewmate {
+    position: absolute;
+    top: calc(50% - 64px);
+    left: -140px;
+    max-width: none;
+    opacity: 0.5;
+    animation:
+        cross 50s linear infinite,
+        spin 3.77s linear infinite;
+}
+@keyframes cross {
+    to {
+        translate: 10500px 0;
+    }
+}
+@keyframes spin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stars,
+    .crewmate {
+        animation: none;
+    }
+}

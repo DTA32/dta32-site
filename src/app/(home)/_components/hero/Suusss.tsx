@@ -1,49 +1,26 @@
-"use client";
-import { useEffect, useState } from 'react';
-import Particles, { initParticlesEngine } from "@tsparticles/react";
 import Image from "next/image";
-import { loadImageShape } from "@tsparticles/shape-image";
-import { loadSlim } from "@tsparticles/slim";
-import options from "./amongUs";
-import {loadEmittersPlugin} from "@tsparticles/plugin-emitters";
-import {Container, Engine} from "@tsparticles/engine";
+import styles from "./Suusss.module.css";
 
+const crewmates = ["cyan", "lime", "orange", "red", "white"];
+
+/** Among Us style space: drifting stars, with a spinning crewmate floating past every 10 seconds. */
 export default function Suusss() {
-    const [init, setInit] = useState(false);
-
-    useEffect(() => {
-        initParticlesEngine(async (engine: Engine) => {
-            await loadSlim(engine);
-            await loadImageShape(engine);
-            await loadEmittersPlugin(engine);
-        }).then(() => {
-            setInit(true);
-        });
-    }, []);
-
-    const particlesLoaded = (container?: Container) => {
-        return new Promise<void>((resolve) => {
-            console.log(container);
-            resolve();
-        });
-    };
-
-    if (init) {
-        return <Particles 
-                    id="tsparticles" 
-                    options={options}
-                    particlesLoaded={particlesLoaded}
-                    className={"h-screen"}
-        />;
-    }
-
     return (
-        <Image
-            width={1920}
-            height={1080}
-            src="https://static.dta32.my.id/personal/home_placeholder.webp"
-            alt="animation placeholder"
-            className="h-screen w-full bg-black"
-        />
+        <div className={styles.space} aria-hidden>
+            <div className={styles.stars} />
+            {crewmates.map((color, i) => (
+                <Image
+                    key={color}
+                    src={`/crewmates/${color}.webp`}
+                    alt=""
+                    width={100}
+                    height={127}
+                    className={styles.crewmate}
+                    // Entry time, then a different starting angle for each.
+                    style={{ animationDelay: `${i * 10}s, ${i * -0.83}s` }}
+                    unoptimized
+                />
+            ))}
+        </div>
     );
-};
+}

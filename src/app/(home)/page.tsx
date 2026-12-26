@@ -3,7 +3,7 @@ import Blog from "./_components/blog/Blog";
 import Spotify from "./_components/music/Spotify";
 import Contact from "./_components/contact/Contact";
 import Footer from "./_components/Footer";
-import Suusss from "./_components/hero/SuusssClient";
+import Suusss from "./_components/hero/Suusss";
 
 export default function Page() {
     return (
