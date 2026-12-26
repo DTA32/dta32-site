@@ -1,11 +1,11 @@
 "use client";
 
-import { Suspense } from "react";
-import ContactSkeleton from "./ContactSkeleton";
 import dynamic from "next/dynamic";
+import { ErrorBoundary } from "react-error-boundary";
+import ContactError from "./ContactError";
+import ContactSkeleton from "./ContactSkeleton";
 
-// Client-only: the list module starts its fetch when it loads, so rendering it on the server would
-// freeze the first response for the whole server process (and mismatch on hydration).
+// Client-only: the list fetches when it mounts, and the icon pack is too heavy for the first load.
 const ContactList = dynamic(() => import("./ContactList"), { ssr: false, loading: () => <ContactSkeleton /> });
 
 export default function Contact() {
@@ -16,9 +16,10 @@ export default function Contact() {
                 <p className="text-zinc-200/75">and links</p>
             </div>
             <div className="container mx-auto flex justify-center">
-                <Suspense fallback={<ContactSkeleton />}>
+                {/* The list handles its own fetch errors; this catches its code failing to load. */}
+                <ErrorBoundary fallback={<ContactError onRetry={() => window.location.reload()} />}>
                     <ContactList />
-                </Suspense>
+                </ErrorBoundary>
             </div>
         </div>
     );

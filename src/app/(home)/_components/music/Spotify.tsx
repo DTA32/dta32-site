@@ -1,15 +1,18 @@
 "use client";
 import dynamic from "next/dynamic";
+import NowPlayingError from "./NowPlayingError";
 import NowPlayingSkeleton from "./NowPlayingSkeleton";
-import { Suspense } from "react";
+import TopTracksError from "./TopTracksError";
 import TopTracksSkeleton from "./TopTracksSkeleton";
 import { ErrorBoundary } from "react-error-boundary";
 import styles from "./Spotify.module.css";
 
-// Client-only: now playing changes every few minutes, and a server render would reuse the first
-// response for the whole server process (and mismatch on hydration).
+// Client-only: now playing changes every few minutes, so a server render would already be stale.
+// Both handle their own fetch errors; the boundaries below catch their code failing to load.
 const NowPlayingFull = dynamic(() => import("./NowPlayingFull"), { ssr: false, loading: () => <NowPlayingSkeleton /> });
 const TopTracks = dynamic(() => import("./TopTracks"), { ssr: false, loading: () => <TopTracksSkeleton /> });
+
+const reload = () => window.location.reload();
 
 export default function Spotify() {
     return (
@@ -17,17 +20,13 @@ export default function Spotify() {
             <div className={`${styles.background} absolute inset-0 -z-10`}></div>
             <div className="flex flex-col lg:flex-row justify-between w-full h-full gap-8 lg:gap-16 overflow-y-auto lg:overflow-y-none lg:overflow-x-auto container">
                 <div className="flex flex-col w-full h-full gap-4 lg:gap-0">
-                    <ErrorBoundary fallback={<NowPlayingSkeleton/>}>
-                        <Suspense fallback={<NowPlayingSkeleton />}>
-                            <NowPlayingFull />
-                        </Suspense>
+                    <ErrorBoundary fallback={<NowPlayingError onRetry={reload} />}>
+                        <NowPlayingFull />
                     </ErrorBoundary>
                 </div>
                 <div className="flex justify-center lg:justify-end w-full h-full">
-                    <ErrorBoundary fallback={<TopTracksSkeleton/>}>
-                        <Suspense fallback={<TopTracksSkeleton />}>
-                            <TopTracks />
-                        </Suspense>
+                    <ErrorBoundary fallback={<TopTracksError onRetry={reload} />}>
+                        <TopTracks />
                     </ErrorBoundary>
                 </div>
             </div>

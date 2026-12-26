@@ -9,7 +9,9 @@ export class ApiError extends Error {
 }
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
-    const res = await fetch(`${apiURL}${path}`, init);
+    // In the browser, give up after 10 s so a hanging request ends in an error, not an endless skeleton.
+    const signal = typeof window === "undefined" ? undefined : AbortSignal.timeout(10_000);
+    const res = await fetch(`${apiURL}${path}`, { signal, ...init });
     const body = await res.json().catch(() => null);
     if (!res.ok) throw new ApiError(res.status, body?.message ?? `HTTP ${res.status}`);
     return body.data as T;
