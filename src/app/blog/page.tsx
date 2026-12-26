@@ -1,4 +1,4 @@
-import Blog from "@/components/blog/Blog";
+import Blog from "@/modules/blog/Blog";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata("Blog", "Tutorials, quotes, random stories, rants, etc.", "/blog");

@@ -1,7 +1,7 @@
 import HomeOverlay from "./HomeOverlay";
-import Blog from "@/components/blog/Blog";
-import Music from "@/components/music/Music";
-import Contact from "@/components/contact/Contact";
+import Blog from "@/modules/blog/Blog";
+import Music from "@/modules/music/Music";
+import Contact from "@/modules/contact/Contact";
 import Footer from "@/components/Footer";
 import Heading, { Subsection } from "@/components/Heading";
 import Suusss from "./Suusss";

@@ -1,5 +1,5 @@
 import Footer from "@/components/Footer";
-import Contact from "@/components/contact/Contact";
+import Contact from "@/modules/contact/Contact";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata("Contact", "My contacts and links.", "/contact");

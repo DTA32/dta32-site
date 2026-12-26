@@ -1,4 +1,4 @@
-import Music from "@/components/music/Music";
+import Music from "@/modules/music/Music";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata("Music", "What I'm playing right now, and my top tracks this month.", "/music");
