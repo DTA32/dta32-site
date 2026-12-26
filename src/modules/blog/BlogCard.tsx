@@ -14,14 +14,14 @@ export default function BlogCard(props: Preview) {
             <Image
                 src={imageSrc}
                 alt="" // the title is right below, in the same link
-                className="h-1/3 w-full bg-gray-500 rounded-t-md object-cover"
+                className="h-44 w-full bg-gray-500 rounded-t-md object-cover"
                 width={320}
                 height={240}
             />
             <div className="p-4 flex flex-col gap-3">
                 <p>{props.category}</p>
                 <Heading className="font-semibold text-xl">{props.title}</Heading>
-                <p>{props.description}</p>
+                <p className="line-clamp-5 min-h-[5lh]">{props.description}</p>
             </div>
         </Link>
     );
