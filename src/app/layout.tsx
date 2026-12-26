@@ -1,8 +1,10 @@
 import { Toaster } from "@/components/ui/toaster";
+// Before globals.css, so Tailwind classes win over Font Awesome's.
+import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import Navbar from "../components/new/Navbar";
+import Navbar from "@/components/Navbar";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] });
 

@@ -1,5 +1,5 @@
 "use client";
-import { Preview } from "@/app/types/Blog";
+import { Preview } from "./types";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

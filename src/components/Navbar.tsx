@@ -1,8 +1,12 @@
 "use client";
+import { config } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSun } from "@fortawesome/free-solid-svg-icons";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+
+// The root layout ships the CSS. Set here because the navbar is the client component on every page.
+config.autoAddCss = false;
 
 export default function Navbar() {
     const currentPath = usePathname();

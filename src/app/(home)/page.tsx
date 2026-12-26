@@ -1,12 +1,9 @@
-import HomeOverlay from "../components/new/HomeOverlay";
-import Blog from "../components/new/Blog";
-import Spotify from "../components/new/Spotify";
-import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-import Contact from "../components/new/Contact";
-import Footer from "../components/new/Footer";
-import Suusss from "../components/new/SuusssClient";
-config.autoAddCss = false;
+import HomeOverlay from "./_components/hero/HomeOverlay";
+import Blog from "./_components/blog/Blog";
+import Spotify from "./_components/music/Spotify";
+import Contact from "./_components/contact/Contact";
+import Footer from "./_components/Footer";
+import Suusss from "./_components/hero/SuusssClient";
 
 export default function Page() {
     return (

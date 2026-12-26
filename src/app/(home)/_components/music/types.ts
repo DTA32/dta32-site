@@ -1,17 +1,3 @@
-export interface ResponseTemplate<T> {
-    data: T;
-    message: string | null;
-}
-
-export interface Contact {
-    id: string;
-    active: boolean;
-    icon: string;
-    link: string;
-    platform: string;
-    username: string;
-}
-
 export interface PlayingData {
     is_playing: boolean;
     playing_data: {

@@ -1,5 +1,5 @@
 import ContactItem from "./ContactItem";
-import { Contact } from "@/app/types/api";
+import { Contact } from "./types";
 import { use } from "react";
 import { apiGet } from "@/lib/api";
 

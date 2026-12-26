@@ -1,9 +1,7 @@
 "use client";
-import { Contact } from "@/app/types/api";
+import { Contact } from "./types";
 import Image from "next/image";
-import { IconName, config, library } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-config.autoAddCss = false;
+import { IconName, library } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { fab } from "@fortawesome/free-brands-svg-icons";
 library.add(fab);

@@ -4,7 +4,7 @@ import Particles, { initParticlesEngine } from "@tsparticles/react";
 import Image from "next/image";
 import { loadImageShape } from "@tsparticles/shape-image";
 import { loadSlim } from "@tsparticles/slim";
-import options from '@/app/data/amongUs';
+import options from "./amongUs";
 import {loadEmittersPlugin} from "@tsparticles/plugin-emitters";
 import {Container, Engine} from "@tsparticles/engine";
 

@@ -1,7 +1,7 @@
 import {Suspense} from "react";
 import BlogSkeleton from "./BlogSkeleton";
 import BlogList from "./BlogList";
-import QuotesGraffiti from "@/app/components/new/QuotesGraffiti";
+import QuotesGraffiti from "./QuotesGraffiti";
 
 export default function Blog() {
     return (

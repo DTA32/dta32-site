@@ -1,6 +1,6 @@
 import TopTracksItem from "./TopTracksItem";
 import { use } from "react";
-import { fetchTopTracks } from "@/lib/api";
+import { fetchTopTracks } from "./api";
 
 
 const promise = fetchTopTracks();

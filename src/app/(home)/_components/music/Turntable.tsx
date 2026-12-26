@@ -1,4 +1,5 @@
 import Image from "next/image";
+import styles from "./Turntable.module.css";
 
 type TurntableProps = {
     /** Album art URL. Without it the record is plain black vinyl. */
@@ -11,25 +12,25 @@ type TurntableProps = {
 /**
  * Album art as a picture disc on a turntable. The photo has the record cut out
  * (reflections kept as translucent white), so the disc sits underneath it.
- * Geometry lives in globals.css (.turntable-*).
+ * Geometry lives in Turntable.module.css.
  */
 export default function Turntable({ art, alt = "", spinning = false, className = "" }: TurntableProps) {
     return (
-        <div className={`turntable ${className}`}>
-            <div className="turntable-tilt">
-                <div className="turntable-disc">
+        <div className={`${styles.turntable} ${className}`}>
+            <div className={styles.tilt}>
+                <div className={styles.disc}>
                     {art ? (
                         <Image
                             src={art}
                             alt={alt}
                             width={512}
                             height={512}
-                            className={`turntable-art ${spinning ? "animate-[spin_5s_linear_infinite]" : ""}`}
+                            className={`${styles.art} ${spinning ? "animate-[spin_5s_linear_infinite]" : ""}`}
                             loading="lazy"
                             unoptimized
                         />
                     ) : null}
-                    <div className="turntable-grooves" />
+                    <div className={styles.grooves} />
                 </div>
             </div>
             <Image
@@ -37,7 +38,7 @@ export default function Turntable({ art, alt = "", spinning = false, className =
                 alt=""
                 width={720}
                 height={552}
-                className="turntable-photo"
+                className={styles.photo}
                 unoptimized
                 priority
             />

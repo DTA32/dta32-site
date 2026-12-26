@@ -1,5 +1,5 @@
 import BlogCard from "./BlogCard";
-import { Preview } from "@/app/types/Blog";
+import { Preview } from "./types";
 import { apiGet } from "@/lib/api";
 
 // Server Component: fetched per request (cached 60 s), so the list never goes stale.

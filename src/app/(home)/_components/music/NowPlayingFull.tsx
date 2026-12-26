@@ -2,7 +2,7 @@ import Turntable from "./Turntable";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpotify } from "@fortawesome/free-brands-svg-icons";
 import { use } from "react";
-import { fetchNowPlaying } from "@/lib/api";
+import { fetchNowPlaying } from "./api";
 
 
 const promise = fetchNowPlaying();
