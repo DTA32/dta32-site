@@ -57,13 +57,13 @@ function NowPlayingCard({ data }: { data: PlayingData }) {
                     </>
                 ) : playing ? (
                     <>
-                        <h2 className="text-4xl">Either an ad or podcast</h2>
-                        <small>spotify api couldn&apos;t return data for this one</small>
+                        <p className="text-4xl">Either an ad or podcast</p>
+                        <p className="text-[80%]">spotify api couldn&apos;t return data for this one</p>
                     </>
                 ) : (
                     <>
-                        <h2 className="text-4xl">Currently offline</h2>
-                        <h4 className="text-2xl">Check again later?</h4>
+                        <p className="text-4xl">Currently offline</p>
+                        <p className="text-2xl">Check again later?</p>
                     </>
                 )}
             </div>

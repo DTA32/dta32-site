@@ -73,18 +73,18 @@ export default async function Page({ params }: PageProps) {
     const dateCreated: string =
         dateCreatedRaw.getDate() + "-" + (dateCreatedRaw.getMonth() + 1) + "-" + dateCreatedRaw.getFullYear();
     return (
-        <div className="mt-16 m-2">
-            <div className="rounded-md shadow-md max-w-3xl mx-auto flex flex-col bg-white">
+        <main className="mt-16 m-2">
+            <article className="rounded-md shadow-md max-w-3xl mx-auto flex flex-col bg-white">
                 <Image
                     src={imageSrc}
-                    alt={"thumbnail for " + data.title}
+                    alt=""
                     className="rounded-t-md w-full bg-gray-500 h-[240px] object-cover"
                     width={320}
                     height={240}
                 />
                 <div className="p-4 flex flex-col">
-                    <div className="flex flex-col md:flex-row gap-2">
-                        <h3 className="font-semibold text-3xl w-full">{data.title}</h3>
+                    <header className="flex flex-col md:flex-row gap-2">
+                        <h1 className="font-semibold text-3xl w-full">{data.title}</h1>
                         <div className="flex flex-col text-sm gap-1 min-w-fit">
                             <Link href={`/blog/tags/${data.category}`} className="flex gap-2 items-center">
                                 <FontAwesomeIcon icon={faIcons} className="w-4" />
@@ -92,14 +92,14 @@ export default async function Page({ params }: PageProps) {
                             </Link>
                             <div className="flex gap-2 items-center">
                                 <FontAwesomeIcon icon={faCalendarDay} className="w-4" />
-                                <p>{dateCreated}</p>
+                                <time dateTime={data.date_created}>{dateCreated}</time>
                             </div>
                         </div>
-                    </div>
+                    </header>
                     <hr className="my-6" />
                     <Markdown className="prose">{data.content}</Markdown>
                 </div>
-            </div>
-        </div>
+            </article>
+        </main>
     );
 }

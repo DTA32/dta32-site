@@ -8,10 +8,10 @@ export default function Page() {
     // The extra top padding clears the navbar, which floats over the page.
     return (
         <div className="relative">
-            <Contact className="pt-20 md:pt-20" />
-            <div className="absolute bottom-0 left-0 w-full h-8 text-white/50">
-                <Footer />
-            </div>
+            <main>
+                <Contact className="pt-20 md:pt-20" />
+            </main>
+            <Footer />
         </div>
     );
 }

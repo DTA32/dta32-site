@@ -13,13 +13,13 @@ export default function Navbar() {
     const isBlog: boolean = currentPath.startsWith("/blog");
 
     return (
-        <div
+        <header
             className={`py-2 w-full ${
                 isBlog ? "bg-[#c3b091] bg-opacity-60" : "bg-gray-300 bg-opacity-10 text-white"
             } bg-clip-padding backdrop-filter backdrop-blur-sm flex justify-between  px-4 items-center absolute top-0 z-20`}
         >
-            <Link href="/">
-                <p className="select-none text-3xl text-center">DTA32</p>
+            <Link href="/" aria-label="DTA32 home">
+                <span className="block select-none text-3xl text-center">DTA32</span>
             </Link>
             <div
                 className={`w-10 h-10 flex justify-center items-center ${
@@ -28,6 +28,6 @@ export default function Navbar() {
             >
                 <FontAwesomeIcon icon={faSun} />
             </div>
-        </div>
+        </header>
     );
 }

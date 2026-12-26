@@ -14,7 +14,7 @@ export default function ContactItem(props: ContactItemProps) {
     const icon = isImage(props.contact.icon) ? (
         <Image
             src={props.contact.icon}
-            alt={`${props.contact.platform} icon`}
+            alt="" // the tile has a label
             width={48}
             height={48}
             className="mx-auto invert" // invert for dark mode
@@ -43,9 +43,9 @@ export default function ContactItem(props: ContactItemProps) {
                 {icon}
             </a>
         ) : (
-            <div role="button" aria-label={`Copy ${label}`} onClick={copyUsername} className={classes}>
+            <button type="button" aria-label={`Copy ${label}`} onClick={copyUsername} className={classes}>
                 {icon}
-            </div>
+            </button>
         );
     return (
         <TooltipProvider delayDuration={100}>

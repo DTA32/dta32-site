@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // Its own file: importing from the package root would put all brand icons in the first load.
 import { faSpotify } from "@fortawesome/free-brands-svg-icons/faSpotify";
 import { ReactNode } from "react";
+import Heading from "@/components/Heading";
 
 type NowPlayingFrameProps = {
     /** Green profile icon when something is playing, grey otherwise. */
@@ -18,6 +19,7 @@ export default function NowPlayingFrame({ active = false, title, children }: Now
             <div>
                 <a
                     title="Click to go to my profile"
+                    aria-label="My Spotify profile"
                     target="_blank"
                     href="https://open.spotify.com/user/t56tgotgnyyhud9rkhvbabz7a"
                 >
@@ -28,12 +30,15 @@ export default function NowPlayingFrame({ active = false, title, children }: Now
                 </a>
             </div>
             <div className="flex flex-col justify-center w-full max-w-3xl h-full self-center items-center">
-                <div className="flex flex-col gap-6 justify-center p-8 rounded-xl bg-gray-500/50 text-zinc-200 backdrop-blur-md w-fit">
-                    <h3 title={title} className="text-2xl text-center">
+                <section
+                    aria-labelledby="now-playing-heading"
+                    className="flex flex-col gap-6 justify-center p-8 rounded-xl bg-gray-500/50 text-zinc-200 backdrop-blur-md w-fit"
+                >
+                    <Heading id="now-playing-heading" title={title} className="text-2xl text-center">
                         Now Playing
-                    </h3>
+                    </Heading>
                     <div className="flex flex-col md:flex-row justify-center md:items-center gap-8">{children}</div>
-                </div>
+                </section>
             </div>
         </>
     );

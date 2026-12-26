@@ -5,5 +5,9 @@ export const metadata = pageMetadata("Blog", "Tutorials, quotes, random stories,
 
 export default function Page() {
     // The extra top padding clears the navbar, which floats over the page.
-    return <Blog className="pt-14" />;
+    return (
+        <main>
+            <Blog className="pt-14" />
+        </main>
+    );
 }

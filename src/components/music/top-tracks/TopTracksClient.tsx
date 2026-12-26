@@ -18,15 +18,17 @@ export default function TopTracksClient({ initial }: { initial?: TopTracksRespon
             error={(retry) => <TopTracksError onRetry={retry} />}
         >
             {(data) => (
-                <TopTracksFrame period={<h2 className="text-lg">{data.period}</h2>}>
+                <TopTracksFrame period={<p className="text-lg">{data.period}</p>}>
                     {data.tracks.length === 0 ? (
                         <p className="p-8 text-center">Nothing played yet this month</p>
                     ) : (
-                        <div className="flex flex-col divide-y lg:overflow-y-auto">
+                        <ol role="list" className="flex flex-col divide-y lg:overflow-y-auto">
                             {data.tracks.map((track, i) => (
-                                <TopTracksItem key={i} data={track} />
+                                <li key={i}>
+                                    <TopTracksItem data={track} />
+                                </li>
                             ))}
-                        </div>
+                        </ol>
                     )}
                 </TopTracksFrame>
             )}

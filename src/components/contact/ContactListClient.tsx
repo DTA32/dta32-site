@@ -29,11 +29,13 @@ export default function ContactListClient({ initial }: { initial?: ContactWithBr
                 contacts.length === 0 ? (
                     <p className="text-2xl text-center">No contacts to show yet</p>
                 ) : (
-                    <div className="flex flex-wrap max-w-xl justify-center gap-12">
+                    <ul role="list" className="flex flex-wrap max-w-xl justify-center gap-12">
                         {contacts.map((contact) => (
-                            <ContactItem key={contact.id} contact={contact} />
+                            <li key={contact.id}>
+                                <ContactItem contact={contact} />
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 )
             }
         </AsyncWidget>
