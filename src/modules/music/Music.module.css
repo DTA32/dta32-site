@@ -1,20 +1,20 @@
 /*
- * The album wall: 10 x 14 covers that repeat in both directions, so the section can be any height.
+ * The album wall: 14 x 10 covers that repeat in both directions, so the section can be any height.
  * It slides by exactly one wall width, which makes the loop seamless.
  */
 .background {
-    --wall: 1000px;
-    background-image: url("https://static.dta32.my.id/personal/background/albums.webp");
+    --wall: 1400px;
+    background-image: url("https://static.dta32.my.id/personal/background/albums-wide.webp");
     background-size: var(--wall) auto;
     filter: blur(1px);
     width: calc(100% + var(--wall));
-    animation: scroll 30s linear infinite;
+    animation: scroll 42s linear infinite;
 }
 
 @media (min-width: 768px) {
     .background {
-        --wall: 1120px;
-        /* The wall is taller than the section here: cut the top and bottom rows equally. */
+        --wall: 1568px;
+        /* The wall is usually taller than the section here: cut the top and bottom rows equally. */
         background-position: 0 center;
     }
 }
