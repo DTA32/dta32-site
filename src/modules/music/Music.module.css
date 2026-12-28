@@ -1,21 +1,34 @@
-/* proudly taken from chatgpt */
-@keyframes scroll {
-    0% {
-        transform: translate3d(0, 0, 0);
-    }
-    100% {
-        transform: translate3d(-2160px, 0, 0);
+/*
+ * The album wall: 10 x 14 covers that repeat in both directions, so the section can be any height.
+ * It slides by exactly one wall width, which makes the loop seamless.
+ */
+.background {
+    --wall: 1000px;
+    background-image: url("https://static.dta32.my.id/personal/background/albums.webp");
+    background-size: var(--wall) auto;
+    filter: blur(1px);
+    width: calc(100% + var(--wall));
+    animation: scroll 30s linear infinite;
+}
+
+@media (min-width: 768px) {
+    .background {
+        --wall: 1120px;
+        /* The wall is taller than the section here: cut the top and bottom rows equally. */
+        background-position: 0 center;
     }
 }
 
-.background {
-    background-image: url("https://static.dta32.my.id/personal/background/spotify.png");
-    background-size: auto 100%;
-    background-repeat: repeat-x;
-    filter: blur(1px);
-    -webkit-filter: blur(1px);
-    width: 6480px;
-    animation: scroll 60s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+    .background {
+        animation: none;
+    }
+}
+
+@keyframes scroll {
+    to {
+        transform: translate3d(calc(var(--wall) * -1), 0, 0);
+    }
 }
 
 /* In a LazySection that hasn't been scrolled to: don't download the wall yet. */

@@ -25,7 +25,7 @@ export default function Page() {
                     <div id="blog" className="min-h-screen snap-center">
                         <Blog />
                     </div>
-                    <LazySection id="music" className="h-screen max-h-screen snap-center">
+                    <LazySection id="music" className="min-h-screen snap-center">
                         <Music lazy />
                     </LazySection>
                     <LazySection id="contact" className="min-h-screen snap-center">

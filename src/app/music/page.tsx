@@ -6,7 +6,7 @@ export const metadata = pageMetadata("Music", "What I'm playing right now, and m
 export default function Page() {
     // The extra top padding clears the navbar, which floats over the page.
     return (
-        <main className="h-screen">
+        <main>
             <Music className="pt-20 md:pt-20 md:pb-6" />
         </main>
     );

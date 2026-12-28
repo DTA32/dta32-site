@@ -22,7 +22,7 @@ export default function TopTracksClient({ initial }: { initial?: TopTracksRespon
                     {data.tracks.length === 0 ? (
                         <p className="p-8 text-center">Nothing played yet this month</p>
                     ) : (
-                        <ol role="list" className="flex flex-col divide-y lg:overflow-y-auto">
+                        <ol role="list" className="flex flex-col divide-y">
                             {data.tracks.map((track, i) => (
                                 <li key={i}>
                                     <TopTracksItem data={track} />
