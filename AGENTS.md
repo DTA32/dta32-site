@@ -81,6 +81,13 @@ Content is in the HTML for SEO, then refreshed in the browser, because a cached 
 - Use `ul`/`ol` for lists, with `role="list"` (Safari drops list semantics when there are no bullets), and `button` for actions.
 - Give icon-only links an `aria-label`. Use `alt=""` for decorative images and `aria-hidden` for other decoration.
 
+## Theme
+
+- Dark mode is the `dark` class on `<html>`, set by `src/lib/theme.ts`: the saved choice, or the device's setting without one.
+- Use the color tokens (`bg-card`, `text-foreground`, `border-border`) and both themes work. Add `dark:` only where a token doesn't fit.
+- The hero and Contact are dark in both themes. Don't give the hero a light version.
+- The server doesn't know the theme. Show the difference with `dark:` classes, not with state.
+
 ## Adding a page
 
 1. Create `src/app/<name>/page.tsx` with `metadata = pageMetadata(...)` from `src/lib/site.ts`, which also sets the share image.

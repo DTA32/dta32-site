@@ -9,7 +9,7 @@ export default function BlogCard(props: Preview) {
     return (
         <Link
             href={`/blog/${props.slug}`}
-            className="w-full rounded-md hover:shadow-md flex flex-col bg-white"
+            className="w-full rounded-md hover:shadow-md flex flex-col bg-card dark:ring-1 dark:ring-border"
         >
             <Image
                 src={imageSrc}

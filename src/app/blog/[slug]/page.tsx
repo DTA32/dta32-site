@@ -74,7 +74,7 @@ export default async function Page({ params }: PageProps) {
         dateCreatedRaw.getDate() + "-" + (dateCreatedRaw.getMonth() + 1) + "-" + dateCreatedRaw.getFullYear();
     return (
         <main className="mt-16 m-2">
-            <article className="rounded-md shadow-md max-w-3xl mx-auto flex flex-col bg-white">
+            <article className="rounded-md shadow-md max-w-3xl mx-auto flex flex-col bg-card dark:ring-1 dark:ring-border">
                 <Image
                     src={imageSrc}
                     alt=""
@@ -97,7 +97,7 @@ export default async function Page({ params }: PageProps) {
                         </div>
                     </header>
                     <hr className="my-6" />
-                    <Markdown className="prose">{data.content}</Markdown>
+                    <Markdown className="prose dark:prose-invert">{data.content}</Markdown>
                 </div>
             </article>
         </main>

@@ -21,6 +21,8 @@ export default function Music({ className, lazy = false }: MusicProps) {
                 Music
             </Heading>
             <div className={`${styles.background} absolute inset-0 -z-10`}></div>
+            {/* Dims the album wall at night. */}
+            <div className="hidden dark:block absolute inset-0 -z-10 bg-black/45"></div>
             <div className="flex flex-col lg:flex-row justify-between w-full h-full gap-8 lg:gap-16 overflow-y-auto lg:overflow-y-none lg:overflow-x-auto container">
                 <div className="flex flex-col w-full h-full gap-4 lg:gap-0">
                     <Subsection>

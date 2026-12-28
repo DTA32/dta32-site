@@ -65,7 +65,7 @@ export default function SectionNav() {
             onPointerLeave={onLeave}
             className={cn(
                 "fixed left-4 top-1/2 z-30 -translate-y-1/2 transition duration-300 motion-reduce:transition-none",
-                // No background of its own. Blog is light with dark photos, so there the text inverts what's
+                // No background of its own. Blog can be light with dark photos, so there the text inverts what's
                 // behind it. That fails on mid-tones like the album wall, so elsewhere it's white with a shadow.
                 "text-white",
                 current === "blog" ? "mix-blend-difference" : "[filter:drop-shadow(0_1px_2px_rgb(0_0_0/0.8))]",

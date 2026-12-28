@@ -32,7 +32,7 @@ export default function NowPlayingFrame({ active = false, title, children }: Now
             <div className="flex flex-col justify-center w-full max-w-3xl h-full self-center items-center">
                 <section
                     aria-labelledby="now-playing-heading"
-                    className="flex flex-col gap-6 justify-center p-8 rounded-xl bg-gray-500/50 text-zinc-200 backdrop-blur-md w-fit"
+                    className="flex flex-col gap-6 justify-center p-8 rounded-xl bg-gray-500/50 dark:bg-card/70 text-zinc-200 backdrop-blur-md w-fit"
                 >
                     <Heading id="now-playing-heading" title={title} className="text-2xl text-center">
                         Now Playing
