@@ -1,12 +1,12 @@
 /*
  * The album wall: 14 x 10 covers that repeat in both directions, so the section can be any height.
  * It slides by exactly one wall width, which makes the loop seamless.
+ * The slight blur is part of the image: a CSS filter on a layer this big is slow on older phones.
  */
 .background {
     --wall: 1400px;
-    background-image: url("https://static.dta32.my.id/personal/background/albums-wide.webp");
+    background-image: url("https://static.dta32.my.id/personal/background/albums-wide-soft.webp");
     background-size: var(--wall) auto;
-    filter: blur(1px);
     width: calc(100% + var(--wall));
     animation: scroll 42s linear infinite;
 }
