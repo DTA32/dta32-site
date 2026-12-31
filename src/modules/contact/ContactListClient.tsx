@@ -33,7 +33,7 @@ export default function ContactListClient({ initial, brands }: ContactListClient
                 contacts.length === 0 ? (
                     <p className="text-2xl text-center">No contacts to show yet</p>
                 ) : (
-                    <ul role="list" className="flex flex-wrap max-w-xl justify-center gap-12">
+                    <ul role="list" className="flex flex-wrap max-w-2xl justify-center gap-x-[19px] gap-y-6 md:gap-12">
                         {contacts.map((contact) => (
                             <li key={contact.id}>
                                 <ContactItem contact={contact} brand={brands[contact.icon]} />
