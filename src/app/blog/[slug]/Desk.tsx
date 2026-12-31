@@ -3,10 +3,10 @@ import styles from "./Desk.module.css";
 
 /**
  * The desk behind a post. It stays still while the post scrolls. The things on it only show when there's
- * room beside the post, and shrink with that room. What's on each side is one picture, except what changes
- * or is easier to edit as text: the time on the watch and the note.
+ * room beside the post, and shrink with that room. What's on each side is one picture, except what changes:
+ * the time on the watch and the quote on the note.
  */
-export default function Desk() {
+export default function Desk({ note }: { note: string }) {
     return (
         <div
             aria-hidden
@@ -20,11 +20,9 @@ export default function Desk() {
                 <div className={styles.right}>
                     <svg viewBox="0 0 360 900">
                         <foreignObject x="37" y="196" width="178" height="168" transform="rotate(5 126 280)">
-                            <p className={styles.note}>
-                                maybe in
-                                <br />
-                                another universe
-                            </p>
+                            <div className={styles.note}>
+                                <p className="line-clamp-5">{note}</p>
+                            </div>
                         </foreignObject>
                     </svg>
                 </div>

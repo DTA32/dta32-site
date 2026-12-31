@@ -45,6 +45,7 @@
     font: 16px / 25px "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
     color: rgb(43 38 34 / 0.6);
     overflow-wrap: break-word;
+    text-wrap: balance;
 }
 
 .night {
