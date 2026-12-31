@@ -82,7 +82,7 @@ export default async function Page({ params }: PageProps) {
                 src={imageSrc}
                 alt=""
                 className="rounded-t-md w-full bg-gray-500 h-[240px] object-cover"
-                width={320}
+                width={768}
                 height={240}
             />
             <div className="p-4 flex flex-col">

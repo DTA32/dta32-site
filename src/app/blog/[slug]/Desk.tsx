@@ -20,7 +20,11 @@ export default function Desk() {
                 <div className={styles.right}>
                     <svg viewBox="0 0 360 900">
                         <foreignObject x="37" y="196" width="178" height="168" transform="rotate(5 126 280)">
-                            <p className={styles.note}>maybe in another universe</p>
+                            <p className={styles.note}>
+                                maybe in
+                                <br />
+                                another universe
+                            </p>
                         </foreignObject>
                     </svg>
                 </div>
