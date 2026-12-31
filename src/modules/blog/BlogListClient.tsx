@@ -1,4 +1,5 @@
 "use client";
+import { useCallback } from "react";
 import AsyncWidget from "@/components/AsyncWidget";
 import { fetchArticles } from "./api";
 import BlogCards from "./BlogCards";
@@ -6,17 +7,18 @@ import BlogError from "./error";
 import BlogSkeleton from "./skeleton";
 import { Preview } from "./types";
 
-const load = () => fetchArticles();
+type BlogListClientProps = { initial?: Preview[]; category?: string; limit?: number; layout: "row" | "grid" };
 
-export default function BlogListClient({ initial }: { initial?: Preview[] }) {
+export default function BlogListClient({ initial, category, limit, layout }: BlogListClientProps) {
+    const load = useCallback(() => fetchArticles(category, limit), [category, limit]);
     return (
         <AsyncWidget
             initial={initial}
             load={load}
-            skeleton={<BlogSkeleton />}
+            skeleton={<BlogSkeleton layout={layout} />}
             error={(retry) => <BlogError onRetry={retry} />}
         >
-            {(articles) => <BlogCards articles={articles} />}
+            {(articles) => <BlogCards articles={articles} layout={layout} />}
         </AsyncWidget>
     );
 }
