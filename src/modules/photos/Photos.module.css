@@ -1,0 +1,88 @@
+/* A wall with the light from a window on it, or at night without. */
+.wall {
+    background: #d9ccb4 url("/photos/wall.webp") top / cover no-repeat;
+}
+
+:global(.dark) .wall {
+    background-color: #1a1e27;
+    background-image: url("/photos/wall-dark.webp");
+}
+
+/* In a LazySection that hasn't been scrolled to: don't download the wall yet. */
+[data-near="false"] .wall {
+    background-image: none !important;
+}
+
+.scroller {
+    overflow-x: auto;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+}
+
+.scroller:active {
+    cursor: grabbing;
+}
+
+/* The rope reaches further than the photos. Clipped here, so that doesn't add to the scrolling. */
+.line {
+    overflow-x: clip;
+    height: 346px;
+    --pitch: 234px;
+}
+
+.rope {
+    --length: calc(var(--pitch) * 5);
+    position: relative;
+    display: flex;
+    /* Lets the photos run past the line, and centers them when there are only a few. */
+    width: max-content;
+    margin-inline: auto;
+}
+
+.rope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(var(--length) * -3);
+    right: calc(var(--length) * -3);
+    height: 80px;
+    /* Shifted by 2 photos on the first line, so it's nailed after the 2nd one. */
+    background: url("/photos/rope.svg") calc(var(--pitch) * 2) 0 / var(--length) 80px repeat-x;
+}
+
+.second::before {
+    background-position-x: 0;
+}
+
+.rope > li {
+    position: relative;
+    width: var(--pitch);
+}
+
+.polaroid {
+    position: relative;
+    width: 210px;
+    height: 252px;
+    margin: calc(var(--rope) + 8px) auto 0;
+    padding: 12px 12px 0;
+    border-radius: 3px;
+    background: #fbfaf6;
+    color: #2b2622;
+    box-shadow: 0 10px 16px rgb(0 0 0 / 0.32);
+    transform: rotate(var(--tilt));
+    transform-origin: top;
+}
+
+.peg {
+    position: absolute;
+    top: -22px;
+    left: 96px;
+}
+
+@media (min-width: 768px) {
+    .line {
+        height: 352px;
+        --pitch: 252px;
+    }
+}
