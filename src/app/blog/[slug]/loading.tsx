@@ -1,7 +1,9 @@
+import Paper from "./Paper";
+
 export default function Loading() {
     return (
-        <main className="mt-16 m-2">
-            <div role="status" aria-label="Loading post" className="rounded-md shadow-md max-w-3xl mx-auto flex flex-col bg-card dark:ring-1 dark:ring-border">
+        <Paper>
+            <div role="status" aria-label="Loading post">
                 <div className="bg-gray-500 h-[240px] rounded-t-md w-full"></div>
                 <div className="p-4 flex flex-col animate-pulse">
                     <div className="flex flex-col md:flex-row gap-2 justify-between">
@@ -20,6 +22,6 @@ export default function Loading() {
                     </div>
                 </div>
             </div>
-        </main>
+        </Paper>
     );
 }

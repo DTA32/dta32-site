@@ -5,7 +5,13 @@ import Markdown from "react-markdown";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faIcons, faCalendarDay } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
+import { ExternalLink } from "lucide-react";
 import { apiGet, ApiError } from "@/lib/api";
+import { categoryPath } from "@/modules/blog/api";
+import { plainText } from "@/modules/blog/plain-text";
+import { sources } from "@/modules/blog/sources";
+import { Source } from "@/modules/blog/types";
+import Paper from "./Paper";
 
 type Article = {
     id: string;
@@ -16,6 +22,9 @@ type Article = {
     image: string;
     slug: string;
     title: string;
+    source: Source;
+    /** The original, for posts copied from Medium or DEV. */
+    source_url: string;
 };
 
 async function fetchArticle(slug: string) {
@@ -31,16 +40,9 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 const imageOf = (article: Article) => article.image || "https://static.dta32.my.id/personal/blogPlaceholder.jpg";
 
-// The post's opening as plain text: markdown stripped, cut at a word near 160 characters.
+// The post's opening, cut at a word near 160 characters.
 function excerpt(markdown: string) {
-    const text = markdown
-        .replace(/```[\s\S]*?```/g, " ")
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-        .replace(/^\s*(#{1,6}|>|[-*+]|\d+\.|-{3,})(\s+|$)/gm, "")
-        .replace(/[*`]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+    const text = plainText(markdown);
     return text.length <= 160 ? text : `${text.slice(0, 160).replace(/\s+\S*$/, "")}…`;
 }
 
@@ -52,7 +54,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
         title: article.title,
         description,
-        alternates: { canonical: url },
+        // Copies point search engines to the original.
+        alternates: { canonical: article.source_url || url },
         openGraph: {
             title: article.title,
             description,
@@ -69,37 +72,48 @@ export default async function Page({ params }: PageProps) {
     const { slug } = await params;
     const data = await fetchArticle(slug);
     const imageSrc = imageOf(data);
-    const dateCreatedRaw: Date = new Date(data.date_created);
-    const dateCreated: string =
-        dateCreatedRaw.getDate() + "-" + (dateCreatedRaw.getMonth() + 1) + "-" + dateCreatedRaw.getFullYear();
+    // It means a day, so not in the server's or visitor's time zone.
+    const date = new Date(data.date_created);
+    const dateCreated = `${date.getUTCDate()}-${date.getUTCMonth() + 1}-${date.getUTCFullYear()}`;
+    const source = sources[data.source];
     return (
-        <main className="mt-16 m-2">
-            <article className="rounded-md shadow-md max-w-3xl mx-auto flex flex-col bg-card dark:ring-1 dark:ring-border">
-                <Image
-                    src={imageSrc}
-                    alt=""
-                    className="rounded-t-md w-full bg-gray-500 h-[240px] object-cover"
-                    width={320}
-                    height={240}
-                />
-                <div className="p-4 flex flex-col">
-                    <header className="flex flex-col md:flex-row gap-2">
-                        <h1 className="font-semibold text-3xl w-full">{data.title}</h1>
-                        <div className="flex flex-col text-sm gap-1 min-w-fit">
-                            <Link href={`/blog/tags/${data.category}`} className="flex gap-2 items-center">
-                                <FontAwesomeIcon icon={faIcons} className="w-4" />
-                                <p>{data.category}</p>
-                            </Link>
-                            <div className="flex gap-2 items-center">
-                                <FontAwesomeIcon icon={faCalendarDay} className="w-4" />
-                                <time dateTime={data.date_created}>{dateCreated}</time>
-                            </div>
+        <Paper as="article">
+            <Image
+                src={imageSrc}
+                alt=""
+                className="rounded-t-md w-full bg-gray-500 h-[240px] object-cover"
+                width={320}
+                height={240}
+            />
+            <div className="p-4 flex flex-col">
+                <header className="flex flex-col md:flex-row gap-2">
+                    <h1 className="font-semibold text-3xl w-full">{data.title}</h1>
+                    <div className="flex flex-col text-sm gap-1 min-w-fit">
+                        <Link href={categoryPath(data.category)} className="flex gap-2 items-center">
+                            <FontAwesomeIcon icon={faIcons} className="w-4" />
+                            <p>{data.category}</p>
+                        </Link>
+                        <div className="flex gap-2 items-center">
+                            <FontAwesomeIcon icon={faCalendarDay} className="w-4" />
+                            <time dateTime={data.date_created}>{dateCreated}</time>
                         </div>
-                    </header>
-                    <hr className="my-6" />
-                    <Markdown className="prose dark:prose-invert">{data.content}</Markdown>
-                </div>
-            </article>
-        </main>
+                        {source && data.source_url && (
+                            <a
+                                href={data.source_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex gap-2 items-center"
+                            >
+                                <FontAwesomeIcon icon={source.icon} className="w-4" />
+                                <span className="underline">Read on {source.name}</span>
+                                <ExternalLink aria-hidden className="h-3 w-3" />
+                            </a>
+                        )}
+                    </div>
+                </header>
+                <hr className="my-6" />
+                <Markdown className="prose dark:prose-invert">{data.content}</Markdown>
+            </div>
+        </Paper>
     );
 }
