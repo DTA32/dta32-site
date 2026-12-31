@@ -1,0 +1,28 @@
+/* A cinema hall: light from the projector above, and the row of seats in front of you. */
+.hall {
+    background: #07090e url("/movies/hall.webp") center -60px / 1000px auto no-repeat;
+}
+
+.seats {
+    position: absolute;
+    inset: auto 0 0;
+    height: 112px;
+    background: url("/movies/seats.webp") top / max(1600px, 100%) auto no-repeat;
+}
+
+@media (min-width: 768px) {
+    .hall {
+        background-position: center -90px;
+        background-size: max(1600px, 100%) auto;
+    }
+
+    .seats {
+        height: 128px;
+    }
+}
+
+/* In a LazySection that hasn't been scrolled to: don't download the images yet. */
+[data-near="false"] .hall,
+[data-near="false"] .seats {
+    background-image: none;
+}

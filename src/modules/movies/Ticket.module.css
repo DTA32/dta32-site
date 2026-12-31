@@ -1,0 +1,69 @@
+/* Torn along a dashed line after the poster, and on wide tickets another one before the barcode. */
+.ticket {
+    --poster-line: 124px;
+    position: relative;
+    height: 204px;
+    overflow: hidden;
+    color: #26282e;
+}
+
+.paper {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(rgb(38 40 46 / 0.4) 0 4px, transparent 4px 9px) var(--poster-line) 14px / 1.5px calc(100% - 28px) no-repeat,
+        #f6f1e4;
+    /* A half circle punched out at both ends of the line. */
+    mask:
+        radial-gradient(circle at var(--poster-line) 0, transparent 7.5px, #000 8px) top / 100% 51% no-repeat,
+        radial-gradient(circle at var(--poster-line) 100%, transparent 7.5px, #000 8px) bottom / 100% 50% no-repeat;
+}
+
+.barcode {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .ticket {
+        --poster-line: 168px;
+        height: 240px;
+    }
+
+    .paper {
+        --code-line: calc(100% - 60px);
+        background:
+            repeating-linear-gradient(rgb(38 40 46 / 0.4) 0 4px, transparent 4px 9px) var(--poster-line) 14px / 1.5px calc(100% - 28px) no-repeat,
+            repeating-linear-gradient(rgb(38 40 46 / 0.4) 0 4px, transparent 4px 9px) var(--code-line) 14px / 1.5px calc(100% - 28px) no-repeat,
+            #f6f1e4;
+        /* Cut in half between the lines, so each part has one notch at the top and one at the bottom. */
+        mask:
+            radial-gradient(circle at var(--poster-line) 0, transparent 7.5px, #000 8px) left top / 50% 51% no-repeat,
+            radial-gradient(circle at var(--poster-line) 100%, transparent 7.5px, #000 8px) left bottom / 50% 50% no-repeat,
+            radial-gradient(circle at var(--code-line) 0, transparent 7.5px, #000 8px) right top / calc(50% + 1px) 51% no-repeat,
+            radial-gradient(circle at var(--code-line) 100%, transparent 7.5px, #000 8px) right bottom / calc(50% + 1px) 50% no-repeat;
+    }
+
+    .barcode {
+        --ink: #26282e;
+        display: block;
+        position: absolute;
+        top: 18px;
+        right: 16px;
+        bottom: 18px;
+        width: 28px;
+        background: repeating-linear-gradient(
+            var(--ink) 0 3px, transparent 0 6px,
+            var(--ink) 0 10.5px, transparent 0 13.5px,
+            var(--ink) 0 15px, transparent 0 19px,
+            var(--ink) 0 25px, transparent 0 28px,
+            var(--ink) 0 31px, transparent 0 34px,
+            var(--ink) 0 35.5px, transparent 0 41.5px,
+            var(--ink) 0 44.5px, transparent 0 47.5px,
+            var(--ink) 0 49px, transparent 0 56px,
+            var(--ink) 0 57.5px, transparent 0 62px,
+            var(--ink) 0 66.5px, transparent 0 69.5px,
+            var(--ink) 0 71px, transparent 0 83px
+        );
+    }
+}
