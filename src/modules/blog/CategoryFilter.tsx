@@ -33,3 +33,9 @@ export function CategoryButtons({ categories }: { categories: string[] }) {
         );
     });
 }
+
+/** The picked category's description, or `children` for all of them and for one without a description. */
+export function CategoryDescription({ descriptions, children }: { descriptions: Record<string, string>; children: ReactNode }) {
+    const category = usePickedCategory();
+    return (category && descriptions[category]) || children;
+}

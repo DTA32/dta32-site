@@ -4,6 +4,7 @@ import Books from "./books/Books";
 import { CategoryFilter } from "./CategoryFilter";
 import OtherPlaces from "./OtherPlaces";
 import TagFilter from "./TagFilter";
+import Tagline from "./Tagline";
 
 type BlogProps = {
     className?: string;
@@ -18,7 +19,7 @@ export default function Blog({ className, filterInPlace }: BlogProps) {
                 className={className}
                 intro={
                     <>
-                        <p className="mb-4 text-xl">tutorial, quotes, random story, rant, etc.</p>
+                        <Tagline />
                         <TagFilter inPlace={filterInPlace} />
                     </>
                 }
