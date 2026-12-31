@@ -9,7 +9,7 @@ some reference:
 ## API
 
 The site has no API routes of its own. Everything it shows comes from
-[dta32-site-backend](https://api.dta32.my.id) (`/v3`): blog, contacts, quotes, now playing and top tracks.
+[dta32-site-backend](https://api.dta32.my.id) (`/v3`): blog, books, music, vinyls, photos, movies, contacts and quotes.
 Responses are `{data, message}`; failures use HTTP status codes. The shared client is `src/lib/api.ts`.
 
 Environment:
@@ -23,7 +23,7 @@ Environment:
 ```
 src/
   app/          routes
-  modules/      features: blog, contact, music
+  modules/      features: blog, contact, movies, music, photos
   components/   shared components and shadcn/ui (`ui/`)
   lib/          shared helpers
 ```

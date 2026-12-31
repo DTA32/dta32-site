@@ -18,7 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # dta32-site
 
-Personal "diary" site at https://dta32.my.id: blog, music activity and contacts. Next.js App Router, React, Tailwind 3 and TypeScript, with npm. All data comes from `https://api.dta32.my.id/v3`; there are no API routes here.
+Personal "diary" site at https://dta32.my.id: blog and books, music and vinyls, photos, movies and contacts. Next.js App Router, React, Tailwind 3 and TypeScript, with npm. All data comes from `https://api.dta32.my.id/v3`; there are no API routes here.
 
 ## Checks
 
@@ -36,13 +36,13 @@ There are no tests. For anything visual, also look at the page itself, on deskto
 src/
   app/          routes only: page, layout, loading, error, metadata files
     (home)/     `/`, plus the hero files only it uses
-  modules/      one folder per feature: blog, contact, music
+  modules/      one folder per feature: blog, contact, movies, music, photos
   components/   only what several modules or pages reuse; shadcn/ui in ui/
   lib/          helpers and hooks with no UI
 ```
 
 - **Used by one route:** next to that route's `page.tsx`.
-- **A feature:** `src/modules/<name>/`. Blog, music and contact each render on the home page and on their own route.
+- **A feature:** `src/modules/<name>/`. Each one renders on the home page and on its own route.
 - **Reused by several modules or pages:** `src/components`, or `src/lib` if it has no UI.
 - Pages stay thin: `<main>`, the module and its metadata.
 
@@ -69,6 +69,9 @@ Content is in the HTML for SEO, then refreshed in the browser, because a cached 
 - In the client, pass the result to `AsyncWidget` as `initial`. It handles the refresh, skeleton, error and retry. Use `keepStale={false}` when old data would be misleading, as with now playing.
 - On the home page, sections below Blog go in a `LazySection` and pass `lazy` to the module: no server data, and nothing is fetched (background images included) until the section is within half a screen. The module's own page stays server-rendered.
 - Fetch in effects, never while rendering: React can discard and restart a render, which repeats the request.
+- Endless lists (photos, all movies) load page 1 through `AsyncWidget` and the rest with `usePages` (`src/lib/use-pages.ts`).
+- The API's dates mean a day, not a moment. Show them with `src/lib/date.ts`, which reads them in UTC.
+- Covers, posters and photos can be an empty string. Show a placeholder.
 - Give every widget a loading, an error and an empty state.
 - The first client render must match the server's HTML. For locale, time zone or anything else only the browser knows, use `useIsClient`.
 - Don't wrap prerendered content in `<Suspense>`: React may leave it hidden behind the skeleton until JavaScript runs.
@@ -85,7 +88,7 @@ Content is in the HTML for SEO, then refreshed in the browser, because a cached 
 
 - Dark mode is the `dark` class on `<html>`, set by `src/lib/theme.ts`: the saved choice, or the device's setting without one.
 - Use the color tokens (`bg-card`, `text-foreground`, `border-border`) and both themes work. Add `dark:` only where a token doesn't fit.
-- The hero and Contact are dark in both themes. Don't give the hero a light version.
+- The hero, Movies and Contact are dark in both themes. Don't give the hero a light version.
 - The server doesn't know the theme. Show the difference with `dark:` classes, not with state.
 
 ## Adding a page
@@ -97,6 +100,7 @@ Content is in the HTML for SEO, then refreshed in the browser, because a cached 
 ## Performance
 
 - Import Font Awesome brand icons from their own file (`@fortawesome/free-brands-svg-icons/faSpotify`). Importing from the package root in client code can put the whole pack, about 500 KB, in the first load.
+- No `backdrop-blur` or CSS `filter` over something that moves below `md`: it's redone every frame, which is slow on older phones. See `NowPlayingFrame`.
 - Prefer CSS over a library for decorative animation, and respect `prefers-reduced-motion`. The hero is the example.
 
 ## Known quirk
