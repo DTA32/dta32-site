@@ -33,3 +33,18 @@ export interface TrackItem {
     artist: string;
     link: string;
 }
+
+export interface Vinyl {
+    id: string;
+    title: string;
+    artist: string;
+    year: number | null;
+    /** Empty when there's no cover. */
+    cover: string;
+    url: string;
+}
+
+export interface VinylCollection {
+    total: number;
+    items: Vinyl[];
+}

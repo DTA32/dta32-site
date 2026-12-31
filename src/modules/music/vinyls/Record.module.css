@@ -1,0 +1,15 @@
+/* 160px of black vinyl: spindle hole, red label, grooves, and light falling on it from the right. */
+.disc {
+    position: absolute;
+    top: 4px;
+    left: 64px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #ddd 3px, #b3202c 3.5px 28px, transparent 28.5px),
+        conic-gradient(from 62deg, transparent, rgb(255 255 255 / 0.1) 14deg 28deg, transparent 30deg 34deg, rgb(255 255 255 / 0.07) 48deg 56deg, transparent 58deg),
+        repeating-radial-gradient(circle, transparent 0 3px, rgb(255 255 255 / 0.07) 3.5px 4px) content-box,
+        #0c0c0e;
+    padding: 5px;
+}

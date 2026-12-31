@@ -9,7 +9,7 @@ export default function TopTracksSkeleton() {
                     <div key={i} className="grid grid-cols-8 items-center py-2 gap-2 w-full pr-4 animate-pulse">
                         <div className="w-4 h-4 rounded bg-slate-700 justify-self-center" />
                         <div className="w-full max-w-12 aspect-square rounded bg-slate-700" />
-                        <div className="flex flex-col col-span-6 w-56 lg:w-80">
+                        <div className="flex flex-col col-span-6">
                             <div className="w-40 h-5 my-1 rounded bg-slate-700" />
                             <div className="w-28 h-4 my-1 rounded bg-slate-700" />
                         </div>

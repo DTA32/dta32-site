@@ -37,7 +37,7 @@ function NowPlayingCard({ data }: { data: PlayingData }) {
             title={playing ? (isClient ? `Last updated ${new Date(playing.timestamp).toLocaleString()}` : undefined) : "Offline"}
         >
             <Turntable
-                className="w-72 md:w-80"
+                className="w-full max-w-72 md:w-80 md:max-w-none"
                 art={track?.album.imageUrl}
                 alt={track ? `${track.album.name} album art` : ""}
                 spinning={data.is_playing}

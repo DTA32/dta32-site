@@ -18,7 +18,7 @@ export default function TopTracksItem({ data }: { data: TrackItem }) {
             ) : (
                 <div className="w-full max-w-12 aspect-square bg-gray-800" />
             )}
-            <div className="flex flex-col col-span-6">
+            <div className="flex flex-col col-span-6 min-w-0">
                 <p className="text-xl truncate">{data.title}</p>
                 <p>{data.artist}</p>
             </div>

@@ -1,5 +1,5 @@
 import { apiGet } from "@/lib/api";
-import { PlayingData, TopTracksResponse, TrackItem } from "./types";
+import { PlayingData, TopTracksResponse, TrackItem, VinylCollection } from "./types";
 
 type MusicTrack = {
     artist: string;
@@ -67,3 +67,5 @@ export async function fetchTopTracks(init: RequestInit = { cache: "no-store" }):
         tracks: [...(top.pinned ?? []).map((t) => toItem(t, 0)), ...top.items.map((t) => toItem(t, t.rank))],
     };
 }
+
+export const fetchVinyls = (init: RequestInit = { cache: "no-store" }) => apiGet<VinylCollection>("/v3/vinyls", init);
