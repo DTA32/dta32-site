@@ -17,7 +17,13 @@ export const layouts = {
 export const itemOf = { row: "w-[290px] md:w-80 shrink-0 flex snap-start", grid: "flex min-w-0" };
 
 export default function BlogCards({ articles, layout }: BlogCardsProps) {
-    if (articles.length === 0) return <p data-graffiti-avoid className="w-full text-2xl text-center">No posts yet</p>;
+    if (articles.length === 0)
+        return (
+            // As tall as a row of cards, so filtering doesn't move the rest of the page.
+            <p data-graffiti-avoid className="flex min-h-[25.25rem] w-full items-center justify-center text-2xl">
+                No posts yet
+            </p>
+        );
     return (
         // role: Safari drops list semantics from lists without bullets.
         <ul role="list" data-graffiti-avoid className={layouts[layout]}>

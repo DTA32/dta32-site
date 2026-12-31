@@ -1,10 +1,17 @@
 import Link from "next/link";
 import { cached, prerenderData } from "@/lib/prerender";
-import { cn } from "@/lib/utils";
 import { categoryPath, categorySlug, fetchCategories } from "./api";
+import { CategoryButtons } from "./CategoryFilter";
+import { pillStyle } from "./pill";
 
-/** Links to the tag pages. `current` is the category being shown, if any. */
-export default async function TagFilter({ current }: { current?: string }) {
+type TagFilterProps = {
+    /** The category being shown, if any. */
+    current?: string;
+    /** Filter the list on this page, inside a CategoryFilter, instead of linking to the tag pages. */
+    inPlace?: boolean;
+};
+
+export default async function TagFilter({ current, inPlace = false }: TagFilterProps) {
     const categories = await prerenderData(() => fetchCategories(cached));
     if (!categories?.length) return null;
     const tags = [
@@ -15,27 +22,30 @@ export default async function TagFilter({ current }: { current?: string }) {
             selected: !!current && categorySlug(category) === categorySlug(current),
         })),
     ];
-
-    return (
-        <nav aria-label="Tags" className="-mx-8 self-stretch overflow-x-auto md:mx-0">
-            <ul role="list" className="mx-auto flex w-max gap-2 px-8 md:w-auto md:flex-wrap md:justify-center md:px-0">
-                {tags.map(({ label, href, selected }) => (
+    const pills = (
+        <ul role="list" className="mx-auto flex w-max gap-2 px-8 md:w-auto md:flex-wrap md:justify-center md:px-0">
+            {inPlace ? (
+                <CategoryButtons categories={categories} />
+            ) : (
+                tags.map(({ label, href, selected }) => (
                     <li key={href}>
-                        <Link
-                            href={href}
-                            aria-current={selected ? "true" : undefined}
-                            className={cn(
-                                "block rounded-full border px-4 py-2",
-                                selected
-                                    ? "border-foreground bg-foreground text-background"
-                                    : "bg-card hover:border-foreground/40",
-                            )}
-                        >
+                        <Link href={href} aria-current={selected ? "true" : undefined} className={pillStyle(selected)}>
                             {label}
                         </Link>
                     </li>
-                ))}
-            </ul>
+                ))
+            )}
+        </ul>
+    );
+    const row = "-mx-8 self-stretch overflow-x-auto md:mx-0";
+
+    return inPlace ? (
+        <div role="group" aria-label="Filter posts by tag" className={row}>
+            {pills}
+        </div>
+    ) : (
+        <nav aria-label="Tags" className={row}>
+            {pills}
         </nav>
     );
 }

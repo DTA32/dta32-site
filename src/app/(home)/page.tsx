@@ -25,7 +25,7 @@ export default function Page() {
                 </div>
                 <Subsection>
                     <div id="blog" className="min-h-screen snap-center">
-                        <Blog />
+                        <Blog filterInPlace />
                     </div>
                     <LazySection id="music" className="min-h-screen snap-center">
                         <Music lazy />
