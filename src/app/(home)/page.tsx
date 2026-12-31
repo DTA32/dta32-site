@@ -2,6 +2,8 @@ import HomeOverlay from "./HomeOverlay";
 import Blog from "@/modules/blog/Blog";
 import Music from "@/modules/music/Music";
 import Contact from "@/modules/contact/Contact";
+import Movies from "@/modules/movies/Movies";
+import Photos from "@/modules/photos/Photos";
 import Footer from "@/components/Footer";
 import Heading, { Subsection } from "@/components/Heading";
 import LazySection from "@/components/LazySection";
@@ -27,6 +29,12 @@ export default function Page() {
                     </div>
                     <LazySection id="music" className="min-h-screen snap-center">
                         <Music lazy />
+                    </LazySection>
+                    <LazySection id="photos" className="min-h-screen snap-center">
+                        <Photos lazy />
+                    </LazySection>
+                    <LazySection id="movies" className="min-h-screen snap-center">
+                        <Movies lazy />
                     </LazySection>
                     <LazySection id="contact" className="min-h-screen snap-center">
                         <Contact lazy />

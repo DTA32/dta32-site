@@ -1,12 +1,14 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BookOpen, House, Mail, Music } from "lucide-react";
+import { BookOpen, Camera, Film, House, Mail, Music } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const sections = [
     { id: "home", label: "Home", Icon: House },
     { id: "blog", label: "Blog", Icon: BookOpen },
     { id: "music", label: "Music", Icon: Music },
+    { id: "photos", label: "Photos", Icon: Camera },
+    { id: "movies", label: "Movies", Icon: Film },
     { id: "contact", label: "Contact", Icon: Mail },
 ];
 
@@ -65,10 +67,10 @@ export default function SectionNav() {
             onPointerLeave={onLeave}
             className={cn(
                 "fixed left-4 top-1/2 z-30 -translate-y-1/2 transition duration-300 motion-reduce:transition-none",
-                // No background of its own. Blog can be light with dark photos, so there the text inverts what's
-                // behind it. That fails on mid-tones like the album wall, so elsewhere it's white with a shadow.
+                // No background of its own. Blog and Photos can be light with dark pictures, or the other way
+                // around, so there the text inverts what's behind it. That fails on mid-tones like the album wall, so elsewhere it's white with a shadow.
                 "text-white",
-                current === "blog" ? "mix-blend-difference" : "[filter:drop-shadow(0_1px_2px_rgb(0_0_0/0.8))]",
+                current === "blog" || current === "photos" ? "mix-blend-difference" : "[filter:drop-shadow(0_1px_2px_rgb(0_0_0/0.8))]",
                 // Hidden with opacity, so the links can still be reached with the keyboard, which shows it.
                 !visible &&
                     "pointer-events-none -translate-x-4 opacity-0 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:translate-x-0 has-[:focus-visible]:opacity-100",
