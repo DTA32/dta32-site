@@ -67,3 +67,15 @@
         );
     }
 }
+
+.small {
+    --poster-line: 77px;
+    height: 104px;
+}
+
+@media (min-width: 768px) {
+    .small {
+        --poster-line: 88px;
+        height: 120px;
+    }
+}

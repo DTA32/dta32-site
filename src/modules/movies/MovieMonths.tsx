@@ -4,8 +4,10 @@ import Heading, { Subsection } from "@/components/Heading";
 import { monthOf } from "@/lib/date";
 import { usePages } from "@/lib/use-pages";
 import { fetchMovies, PAGE_SIZE } from "./api";
-import Ticket, { Tickets } from "./Ticket";
+import Ticket, { SmallTicket, Tickets } from "./Ticket";
 import { Movie } from "./types";
+
+const UNDATED = "Watched before";
 
 /** Films under the month they were watched in. The ones without a date come last, together. */
 export default function MovieMonths({ first }: { first: Movie[] }) {
@@ -24,7 +26,7 @@ export default function MovieMonths({ first }: { first: Movie[] }) {
 
     const months = new Map<string, Movie[]>();
     for (const movie of items) {
-        const month = movie.watched_on ? monthOf(movie.watched_on) : "Watched before";
+        const month = movie.watched_on ? monthOf(movie.watched_on) : UNDATED;
         months.set(month, [...(months.get(month) ?? []), movie]);
     }
 
@@ -34,10 +36,10 @@ export default function MovieMonths({ first }: { first: Movie[] }) {
                 <section key={month} className="flex w-full max-w-[1240px] flex-col gap-5">
                     <Heading className="text-2xl">{month}</Heading>
                     <Subsection>
-                        <Tickets>
+                        <Tickets small={month === UNDATED}>
                             {movies.map((movie) => (
                                 <li key={movie.id}>
-                                    <Ticket movie={movie} />
+                                    {month === UNDATED ? <SmallTicket movie={movie} /> : <Ticket movie={movie} />}
                                 </li>
                             ))}
                         </Tickets>
