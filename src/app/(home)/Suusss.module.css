@@ -28,22 +28,21 @@
     }
 }
 
-/* Five crewmates, one entering every 10s. Each covers 10500px in 50s, which keeps the speed the
-   same on every screen width; the part past the right edge is just waiting for its next turn. */
-.crewmate {
+/* From just past the left edge to where its inline style puts it: just past the right edge. */
+.flyer {
     position: absolute;
-    top: calc(50% - 64px);
-    left: -140px;
-    max-width: none;
-    opacity: 0.5;
-    animation:
-        cross 50s linear infinite,
-        spin 3.77s linear infinite;
+    animation: cross linear;
 }
 @keyframes cross {
-    to {
-        translate: 10500px 0;
+    from {
+        translate: 0 0;
     }
+}
+
+.crewmate {
+    max-width: none;
+    opacity: 0.5;
+    animation: spin 3.77s linear infinite;
 }
 @keyframes spin {
     to {
@@ -52,8 +51,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stars,
-    .crewmate {
+    .stars {
         animation: none;
     }
 }

@@ -6,7 +6,7 @@ import { Placement, Rect, scatter } from "./scatter";
 const graffitiFont = Sedgwick_Ave({ subsets: ["latin"], weight: "400" });
 
 /**
- * Quotes scattered over the section, around whatever is marked with `data-graffiti-avoid`.
+ * Quotes scattered over the section, differently on every visit, around whatever is marked with `data-graffiti-avoid`.
  * Placed in the browser, because only it knows how big everything is. Hidden until then.
  */
 export default function QuotesGraffitiClient({ quotes }: { quotes: string[] }) {
@@ -17,6 +17,9 @@ export default function QuotesGraffitiClient({ quotes }: { quotes: string[] }) {
         const wall = ref.current!;
         const section = wall.parentElement!;
         let frame = 0;
+        // Picked once, so they only move when they have to. The first quotes get a spot first, so the order
+        // decides which ones fit.
+        const order = quotes.map((_, i) => ({ i, seed: Math.random() })).sort((a, b) => a.seed - b.seed);
 
         const place = () => {
             const origin = wall.getBoundingClientRect();
@@ -28,12 +31,13 @@ export default function QuotesGraffitiClient({ quotes }: { quotes: string[] }) {
                 return { x: x - origin.x, y: y - origin.y, width, height };
             });
             // offsetWidth and offsetHeight ignore the rotation.
-            const items = Array.from(wall.children as HTMLCollectionOf<HTMLElement>, (element, i) => ({
-                seed: `${i}:${element.textContent}`,
-                width: element.offsetWidth,
-                height: element.offsetHeight,
-            }));
-            setPlacements(scatter(items, area, obstacles));
+            const items = order.map(({ i, seed }) => {
+                const element = wall.children[i] as HTMLElement;
+                return { seed: String(seed), width: element.offsetWidth, height: element.offsetHeight };
+            });
+            const spots: (Placement | null)[] = [];
+            scatter(items, area, obstacles).forEach((spot, n) => (spots[order[n].i] = spot));
+            setPlacements(spots);
         };
         const schedule = () => {
             cancelAnimationFrame(frame);
