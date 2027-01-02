@@ -22,7 +22,11 @@ async function findCategory(params: PageProps["params"]) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const category = await findCategory(params);
-    return pageMetadata(category, `Posts about ${category.toLowerCase()}.`, categoryPath(category));
+    return pageMetadata({
+        title: category,
+        description: `Posts about ${category.toLowerCase()}.`,
+        path: categoryPath(category),
+    });
 }
 
 export default async function Page({ params }: PageProps) {

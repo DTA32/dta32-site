@@ -1,7 +1,11 @@
 import Blog from "@/modules/blog/Blog";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata("Blog", "Tutorials, quotes, random stories, rants, etc.", "/blog");
+export const metadata = pageMetadata({
+    title: "Blog",
+    description: "Tutorials, quotes, random stories, rants, etc.",
+    path: "/blog",
+});
 
 export default function Page() {
     // The extra top padding clears the navbar, which floats over the page.
