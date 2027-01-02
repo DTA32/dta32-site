@@ -19,7 +19,8 @@ export default function BlogFrame({ className, intro, children }: BlogFrameProps
             className={cn("min-h-screen h-full w-full bg-background relative flex", className)}
         >
             <QuotesGraffiti />
-            <div className="flex-1 min-w-0 container z-10 flex flex-col items-center gap-12 pt-8 pb-16 md:gap-16">
+            {/* Roomier on phones: there the quotes only fit between the rows, not beside them. */}
+            <div className="flex-1 min-w-0 container z-10 flex flex-col items-center gap-20 pt-16 pb-24 md:gap-16 md:pt-8 md:pb-16">
                 <header data-graffiti-avoid className="flex flex-col self-stretch md:self-center md:max-w-full items-center gap-2 text-center">
                     <Heading id="blog-heading" className="text-4xl">
                         <Link href="/blog">Blog</Link>
