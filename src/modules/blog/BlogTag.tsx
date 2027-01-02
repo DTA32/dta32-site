@@ -1,14 +1,14 @@
 import { cached, prerenderData } from "@/lib/prerender";
 import { fetchCategoryDescription } from "./api";
 import BlogFrame from "./BlogFrame";
-import BlogList from "./BlogList";
+import PagedList from "./paged-list/PagedList";
 import TagFilter from "./TagFilter";
 
-/** Every post of one category, or of all of them. */
-export default async function BlogTag({ className, category }: { className?: string; category?: string }) {
-    const description = category
-        ? await prerenderData(() => fetchCategoryDescription(category, cached))
-        : "tutorial, quotes, random story, rant, etc.";
+type BlogTagProps = { className?: string; category: string; page: number };
+
+/** The posts of one category. */
+export default async function BlogTag({ className, category, page }: BlogTagProps) {
+    const description = await prerenderData(() => fetchCategoryDescription(category, cached));
 
     return (
         <BlogFrame
@@ -20,8 +20,7 @@ export default async function BlogTag({ className, category }: { className?: str
                 </>
             }
         >
-            {/* 50 is the most the API returns at once. */}
-            <BlogList category={category} limit={50} layout="grid" />
+            <PagedList page={page} category={category} />
         </BlogFrame>
     );
 }

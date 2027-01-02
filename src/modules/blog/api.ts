@@ -1,15 +1,30 @@
 import { ApiError, apiGet } from "@/lib/api";
-import { Book, Preview } from "./types";
+import { ArticlesPage, Book, Source } from "./types";
 
 const fresh: RequestInit = { cache: "no-store" };
 
-/** Posts of one category, or everything, tweets included, without one. */
-export function fetchArticles(category?: string, limit = 8, init: RequestInit = fresh) {
-    const query = new URLSearchParams({ limit: String(limit) });
+/** How many posts fit on a page, and in the row on the home page. */
+export const PAGE_SIZE = 8;
+
+type ArticlesQuery = {
+    category?: string;
+    source?: Source;
+    page?: number;
+    limit?: number;
+    /** Only the latest few tweets, so they don't push out everything else. */
+    preview?: boolean;
+};
+
+/** Newest first, from everywhere without a source. */
+export function fetchArticles(
+    { category, source, page = 1, limit = PAGE_SIZE, preview = false }: ArticlesQuery,
+    init: RequestInit = fresh,
+) {
+    const query = new URLSearchParams({ page: String(page), limit: String(limit) });
     if (category) query.set("category", category);
-    // Tweets have to be asked for.
-    else query.set("source", "site,medium,devto,twitter");
-    return apiGet<Preview[]>(`/v3/blog?${query}`, init);
+    if (source) query.set("source", source);
+    if (preview) query.set("preview", "true");
+    return apiGet<ArticlesPage>(`/v3/blog?${query}`, init);
 }
 
 export const fetchCategories = (init?: RequestInit) => apiGet<string[]>("/v3/blog/categories", init);
@@ -32,3 +47,7 @@ export const fetchQuotes = (init?: RequestInit) => apiGet<string[]>("/v3/quotes"
 export const categorySlug = (category: string) => encodeURIComponent(category.toLowerCase().replace(/\s+/g, "-"));
 
 export const categoryPath = (category: string) => `/blog/tags/${categorySlug(category)}`;
+
+/** A page of all posts, or of one category. */
+export const postsPath = (page: number, category?: string) =>
+    (category ? categoryPath(category) : "/blog") + (page === 1 ? "" : `?page=${page}`);

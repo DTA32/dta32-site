@@ -1,38 +1,40 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { categoryPath, categorySlug, fetchArticles, fetchCategories } from "@/modules/blog/api";
+import { categorySlug, fetchArticles, fetchCategories, postsPath } from "@/modules/blog/api";
 import BlogTag from "@/modules/blog/BlogTag";
 import { cached } from "@/lib/prerender";
 import { pageMetadata } from "@/lib/site";
+import { pageNumber, PageParams } from "../../page-number";
 
-type PageProps = { params: Promise<{ tag: string }> };
-
-// Pages are made on the first visit, then cached like the others.
-export const generateStaticParams = () => [];
+type PageProps = { params: Promise<{ tag: string }>; searchParams: PageParams };
 
 /** The category as the API spells it. Posts can also have one that isn't in the list. */
-async function findCategory(params: PageProps["params"]) {
-    const { tag } = await params;
+async function findCategory(tag: string) {
     const slug = categorySlug(decodeURIComponent(tag));
     const listed = (await fetchCategories(cached)).find((category) => categorySlug(category) === slug);
     if (listed) return listed;
-    const [article] = await fetchArticles(decodeURIComponent(tag).replace(/-/g, " "), 1, cached);
-    return article?.category ?? notFound();
+    const { items } = await fetchArticles({ category: decodeURIComponent(tag).replace(/-/g, " "), limit: 1 }, cached);
+    return items[0]?.category ?? notFound();
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const category = await findCategory(params);
+async function load({ params, searchParams }: PageProps) {
+    const category = await findCategory((await params).tag);
+    return { category, page: await pageNumber(searchParams, category) };
+}
+
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+    const { category, page } = await load(props);
     return pageMetadata({
-        title: category,
+        title: page === 1 ? category : `${category}, page ${page}`,
         description: `Posts about ${category.toLowerCase()}.`,
-        path: categoryPath(category),
+        path: postsPath(page, category),
     });
 }
 
-export default async function Page({ params }: PageProps) {
+export default async function Page(props: PageProps) {
     return (
         <main>
-            <BlogTag className="pt-14" category={await findCategory(params)} />
+            <BlogTag className="pt-14" {...await load(props)} />
         </main>
     );
 }

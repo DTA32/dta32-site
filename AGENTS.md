@@ -70,6 +70,7 @@ Content is in the HTML for SEO, then refreshed in the browser, because a cached 
 - On the home page, sections below Blog go in a `LazySection` and pass `lazy` to the module: no server data, and nothing is fetched (background images included) until the section is within half a screen. The module's own page stays server-rendered.
 - Fetch in effects, never while rendering: React can discard and restart a render, which repeats the request.
 - Endless lists (photos, all movies) load page 1 through `AsyncWidget` and the rest with `usePages` (`src/lib/use-pages.ts`).
+- `/blog` and the tag pages are paginated with `?page=2`. Reading that renders them on every visit, unlike the other pages, but what they fetch is still cached.
 - The API's dates mean a day, not a moment. Show them with `src/lib/date.ts`, which reads them in UTC.
 - Covers, posters and photos can be an empty string. Show a placeholder.
 - Give every widget a loading, an error and an empty state.

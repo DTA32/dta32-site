@@ -1,9 +1,10 @@
-import { itemOf, layouts } from "./BlogCards";
+import { PAGE_SIZE } from "./api";
+import { CardsLayout, itemOf, layouts } from "./BlogCards";
 
-export default function BlogSkeleton({ layout }: { layout: "row" | "grid" }) {
+export default function BlogSkeleton({ layout }: { layout: CardsLayout }) {
     return (
         <div role="status" aria-label="Loading blog posts" data-graffiti-avoid className={layouts[layout]}>
-            {Array.from({ length: 4 }, (_, i) => (
+            {Array.from({ length: layout === "grid" ? PAGE_SIZE : 4 }, (_, i) => (
                 <div key={i} className={`${itemOf[layout]} rounded-md flex-col bg-card dark:ring-1 dark:ring-border`}>
                     <div className="h-44 w-full bg-gray-500 rounded-t-md" />
                     <div className="p-4 flex flex-col gap-3 animate-pulse">

@@ -8,14 +8,14 @@ type TagFilterProps = {
     /** The category being shown, if any. */
     current?: string;
     /** Filter the list on this page, inside a CategoryFilter, instead of linking to the tag pages. */
-    inPlace?: boolean;
+    clientSide?: boolean;
 };
 
-export default async function TagFilter({ current, inPlace = false }: TagFilterProps) {
+export default async function TagFilter({ current, clientSide = false }: TagFilterProps) {
     const categories = await prerenderData(() => fetchCategories(cached));
     if (!categories?.length) return null;
     const tags = [
-        { label: "All", href: "/blog/tags", selected: !current },
+        { label: "All", href: "/blog", selected: !current },
         ...categories.map((category) => ({
             label: category,
             href: categoryPath(category),
@@ -24,7 +24,7 @@ export default async function TagFilter({ current, inPlace = false }: TagFilterP
     ];
     const pills = (
         <ul role="list" className="mx-auto flex w-max gap-2 px-8 md:w-auto md:flex-wrap md:justify-center md:px-0">
-            {inPlace ? (
+            {clientSide ? (
                 <CategoryButtons categories={categories} />
             ) : (
                 tags.map(({ label, href, selected }) => (
@@ -39,7 +39,7 @@ export default async function TagFilter({ current, inPlace = false }: TagFilterP
     );
     const row = "-mx-8 self-stretch overflow-x-auto md:mx-0";
 
-    return inPlace ? (
+    return clientSide ? (
         <div role="group" aria-label="Filter posts by tag" className={row}>
             {pills}
         </div>

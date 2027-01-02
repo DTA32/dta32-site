@@ -8,9 +8,6 @@ import { Preview } from "./types";
 
 /** A tweet has no page here, so its card opens the original. */
 export default function TweetCard({ description, image, date_created, source_url }: Preview) {
-    // https://x.com/<handle>/status/<id>
-    const handle = source_url.split("/")[3];
-
     return (
         <a
             href={source_url}
@@ -23,7 +20,7 @@ export default function TweetCard({ description, image, date_created, source_url
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1d9bf0] text-white">
                         <FontAwesomeIcon icon={faTwitter} className="h-4" />
                     </span>
-                    <span>@{handle}</span>
+                    <span>@mraditya32</span>
                     <ExternalLink aria-label="Opens on X in a new tab" className="ml-auto h-4 w-4" />
                 </div>
                 {description && (
@@ -43,7 +40,7 @@ export default function TweetCard({ description, image, date_created, source_url
                             src={image}
                             alt="Photo in the tweet"
                             fill
-                            sizes="(min-width: 768px) 320px, 100vw"
+                            sizes="(min-width: 1280px) 320px, (min-width: 768px) 50vw, 100vw"
                             className="object-cover"
                         />
                     </div>

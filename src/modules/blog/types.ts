@@ -14,6 +14,12 @@ export interface Preview {
     source_url: string;
 }
 
+export interface ArticlesPage {
+    /** On all pages together. */
+    total: number;
+    items: Preview[];
+}
+
 export interface Book {
     id: string;
     title: string;

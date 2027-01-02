@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // It had every post, like /blog now.
+  redirects: async () => [{ source: "/blog/tags", destination: "/blog", permanent: true }],
   images: {
     remotePatterns: [
       {

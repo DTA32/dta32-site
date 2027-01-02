@@ -34,8 +34,17 @@ export function CategoryButtons({ categories }: { categories: string[] }) {
     });
 }
 
-/** The picked category's description, or `children` for all of them and for one without a description. */
-export function CategoryDescription({ descriptions, children }: { descriptions: Record<string, string>; children: ReactNode }) {
+/** What to show while no category is picked. */
+export const WithoutCategory = ({ children }: { children: ReactNode }) => (usePickedCategory() ? null : children);
+
+/** Under the pills, like on a tag page: the picked category's description. */
+export function PickedDescription({ descriptions }: { descriptions: Record<string, string> }) {
     const category = usePickedCategory();
-    return (category && descriptions[category]) || children;
+    const description = category && descriptions[category];
+    // The margin takes back the header's gap while this is empty.
+    return (
+        <div aria-live="polite" className="-mt-2">
+            {description && <p className="mt-4 text-xl">{description}</p>}
+        </div>
+    );
 }

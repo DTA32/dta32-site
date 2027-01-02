@@ -2,14 +2,7 @@ import { cached, prerenderData } from "@/lib/prerender";
 import { fetchArticles } from "./api";
 import BlogListClient from "./BlogListClient";
 
-type BlogListProps = {
-    /** Only posts of this category. */
-    category?: string;
-    limit?: number;
-    layout?: "row" | "grid";
-};
-
-export default async function BlogList({ category, limit, layout = "row" }: BlogListProps) {
-    const initial = await prerenderData(() => fetchArticles(category, limit, cached));
-    return <BlogListClient initial={initial} category={category} limit={limit} layout={layout} />;
+/** A row with the latest posts, filtered by the category picked in a CategoryFilter. */
+export default async function BlogList() {
+    return <BlogListClient initial={await prerenderData(() => fetchArticles({ preview: true }, cached))} />;
 }

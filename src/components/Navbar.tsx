@@ -12,7 +12,7 @@ export default function Navbar() {
     // The pages with a light background in light mode. The others are dark in both.
     const isLight: boolean = /^\/(blog|photos)(\/|$)/.test(currentPath);
     // A post moves over its desk, and the navbar stays still like the desk. Not on phones: see Performance in AGENTS.md.
-    const isPost = /^\/blog\/(?!(tags|page)(\/|$))[^/]/.test(currentPath);
+    const isPost = /^\/blog\/(?!tags(\/|$))[^/]/.test(currentPath);
 
     return (
         <header
