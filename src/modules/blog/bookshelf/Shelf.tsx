@@ -4,6 +4,8 @@ import { Book } from "../types";
 import Board from "./Board";
 import Plant from "./Plant";
 
+const labels = { "currently-reading": "Reading now", "to-read": "To read" };
+
 // More than this fill the shelf on their own.
 const ROOM_FOR_PLANT = 7;
 
@@ -23,11 +25,11 @@ export default function Shelf({ books }: { books: Book[] }) {
                         <Cover book={book} />
                     </a>
                     <div className="mt-6 flex h-5 items-center justify-center text-sm">
-                        {book.shelf === "currently-reading" ? (
-                            "Reading now"
-                        ) : book.rating !== null ? (
-                            <Stars rating={book.rating} className="text-amber-700 dark:text-amber-400" />
-                        ) : null}
+                        {book.shelf !== "read"
+                            ? labels[book.shelf]
+                            : book.rating !== null && (
+                                  <Stars rating={book.rating} className="text-amber-700 dark:text-amber-400" />
+                              )}
                     </div>
                 </li>
             ))}

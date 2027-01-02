@@ -1,9 +1,9 @@
 import Board from "./Board";
-import BooksFrame from "./BooksFrame";
+import BookshelfFrame from "./BookshelfFrame";
 
-export default function BooksSkeleton() {
+export default function BookshelfSkeleton() {
     return (
-        <BooksFrame>
+        <BookshelfFrame>
             <div role="status" aria-label="Loading books">
                 <Board>
                     {Array.from({ length: 5 }, (_, i) => (
@@ -14,6 +14,6 @@ export default function BooksSkeleton() {
                     ))}
                 </Board>
             </div>
-        </BooksFrame>
+        </BookshelfFrame>
     );
 }

@@ -1,6 +1,6 @@
 import BlogFrame from "./BlogFrame";
 import BlogList from "./BlogList";
-import Books from "./books/Books";
+import Bookshelf from "./bookshelf/Bookshelf";
 import { CategoryFilter } from "./CategoryFilter";
 import OtherPlaces from "./OtherPlaces";
 import TagFilter from "./TagFilter";
@@ -25,7 +25,7 @@ export default function Blog({ className, filterInPlace }: BlogProps) {
                 }
             >
                 <BlogList />
-                <Books />
+                <Bookshelf />
                 <OtherPlaces />
             </BlogFrame>
         </CategoryFilter>
