@@ -5,7 +5,7 @@ export default function Footer() {
             <a target="_blank" href="https://mraditya.my.id">
                 <small>also check my portfolio web</small>
             </a>
-            <small>&copy; 2026 DTA32</small>
+            <small>&copy; 2027 DTA32</small>
         </footer>
     );
 }
