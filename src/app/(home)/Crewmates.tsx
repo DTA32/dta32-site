@@ -11,6 +11,9 @@ const pool = [
     { name: "white", width: 100, height: 127 },
     { name: "munchlax", width: 84, height: 114 },
     { name: "snorlax", width: 150, height: 120 },
+    { name: "grizzly", width: 76, height: 150 },
+    { name: "panda", width: 79, height: 150 },
+    { name: "ice-bear", width: 76, height: 150 },
 ];
 
 /** In px/s, whatever the screen's width. */
