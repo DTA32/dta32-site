@@ -52,11 +52,9 @@ export default function ContactItem(props: ContactItemProps) {
         <TooltipProvider delayDuration={100}>
             <Tooltip>
                 <TooltipTrigger asChild>{body}</TooltipTrigger>
-                <TooltipContent>
-                    <div className="flex flex-col h-24 w-24">
-                        <p className="text-center text-lg">{props.contact.platform}</p>
-                        <p className="text-center text-gray-500">{props.contact.username}</p>
-                    </div>
+                <TooltipContent collisionPadding={8} className="text-center">
+                    <p className="text-base">{props.contact.platform}</p>
+                    <p className="text-muted-foreground">{props.contact.username}</p>
                 </TooltipContent>
             </Tooltip>
         </TooltipProvider>
