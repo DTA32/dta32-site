@@ -1,0 +1,9 @@
+.watch {
+    --px: calc(100cqw / 360);
+    position: absolute;
+    top: calc(244 * var(--px));
+    left: 0;
+    width: calc(220 * var(--px));
+    aspect-ratio: 220 / 400;
+    background: url("/desk/watch.webp") 0 0 / 100% 100%;
+}

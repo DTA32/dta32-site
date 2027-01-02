@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import styles from "./Desk.module.css";
+import styles from "./Paper.module.css";
 
 /** The post's sheet of paper, with a second one under it, held together by a paper clip. */
 export default function Paper({ as: Tag = "div", children }: { as?: "div" | "article"; children: ReactNode }) {

@@ -1,10 +1,11 @@
-import WatchHands from "./WatchHands";
 import styles from "./Desk.module.css";
+import Note from "./Note";
+import Watch from "./Watch";
 
 /**
  * The desk behind a post. It stays still while the post scrolls. The things on it only show when there's
- * room beside the post, and shrink with that room. What's on each side is one picture, except what changes:
- * the time on the watch and the quote on the note.
+ * room beside the post, and shrink with that room. What's on each side is one picture, except the
+ * watch and the note, which change.
  */
 export default function Desk({ note }: { note: string }) {
     return (
@@ -15,16 +16,10 @@ export default function Desk({ note }: { note: string }) {
             <div className={styles.things}>
                 <div className={styles.plant} />
                 <div className={styles.left}>
-                    <WatchHands />
+                    <Watch />
                 </div>
                 <div className={styles.right}>
-                    <svg viewBox="0 0 360 900">
-                        <foreignObject x="37" y="196" width="178" height="168" transform="rotate(5 126 280)">
-                            <div className={styles.note}>
-                                <p className="line-clamp-5">{note}</p>
-                            </div>
-                        </foreignObject>
-                    </svg>
+                    <Note>{note}</Note>
                 </div>
             </div>
             {/* At night, a lamp in the corner is the only light. */}

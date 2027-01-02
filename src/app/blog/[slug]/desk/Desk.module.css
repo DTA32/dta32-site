@@ -17,6 +17,8 @@
     top: 0;
     width: min(360px, (50vw - var(--half-post)) * 1.0714, 40vh);
     aspect-ratio: 2 / 5;
+    /* What lies here sizes itself with --px: one pixel of the full size. */
+    container-type: inline-size;
     background-size: 100% 100%;
 }
 
@@ -40,14 +42,6 @@
     background: url("/desk/plant.webp") 0 0 / 100% 100%;
 }
 
-.note {
-    padding: 26px 20px 20px;
-    font: 16px / 25px "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
-    color: rgb(43 38 34 / 0.6);
-    overflow-wrap: break-word;
-    text-wrap: balance;
-}
-
 .night {
     background: radial-gradient(
         circle 1250px at 150px 120px,
@@ -55,26 +49,4 @@
         rgb(58 31 10 / 0.3) 30%,
         rgb(5 7 11 / 0.55)
     );
-}
-
-/*
- * The second sheet, sticking out a few pixels from under the post. Shaped with offsets instead of rotated,
- * because on a long post even a small angle would swing its ends far to the side.
- */
-.sheet {
-    --out: 4px;
-    position: absolute;
-    inset: calc(var(--out) * -1);
-    clip-path: polygon(
-        calc(var(--out) * 2) 2px,
-        100% calc(var(--out) * 1.75),
-        calc(100% - var(--out) * 2) calc(100% - 2px),
-        0 calc(100% - var(--out) * 1.75)
-    );
-}
-
-@media (min-width: 768px) {
-    .sheet {
-        --out: 8px;
-    }
 }

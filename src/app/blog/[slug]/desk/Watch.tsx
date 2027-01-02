@@ -1,8 +1,18 @@
 "use client";
 import { useEffect, useState } from "react";
+import styles from "./Watch.module.css";
 
-/** The visitor's own time and date, drawn over the watch. Empty until the browser says what time it is. */
-export default function WatchHands() {
+/** A watch with the visitor's own time and date. */
+export default function Watch() {
+    return (
+        <div className={styles.watch}>
+            <Hands />
+        </div>
+    );
+}
+
+/** Nothing until the browser says what time it is. */
+function Hands() {
     const [now, setNow] = useState<Date>();
 
     useEffect(() => {
@@ -20,9 +30,9 @@ export default function WatchHands() {
     const hours = (now.getHours() % 12) + minutes / 60;
 
     return (
-        <svg viewBox="0 0 360 900">
+        <svg viewBox="0 0 220 400">
             {/* The middle of the dial. The watch lies slightly tilted. */}
-            <g transform="translate(110 444) rotate(-6)">
+            <g transform="translate(110 200) rotate(-6)">
                 <text y="31" textAnchor="middle" fontSize="7" fontWeight="700" fill="#fff">
                     {now.getDate()}
                 </text>

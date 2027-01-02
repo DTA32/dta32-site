@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { cached } from "@/lib/prerender";
 import { fetchQuotes } from "@/modules/blog/api";
-import Desk from "./Desk";
+import Desk from "./desk/Desk";
 
 /** A different one on each visit, since these pages are rendered per request. */
 async function randomQuote() {
